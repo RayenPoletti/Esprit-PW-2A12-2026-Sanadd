@@ -2,9 +2,7 @@
 
 /**
  * Entité Commentaire — Module 4 · Houssem Hafsi
- * Modèle « pur » (workshop sécurité) : attributs privés, getters/setters, aucune requête SQL.
- * Les requêtes préparées sont écrites dans les contrôleurs. Même fichier dans frontoffice/ et backoffice/.
- * Table SQL : commentaire (voir database/sanad.sql)
+ * Table SQL : commentaire (voir database/communaute.sql)
  */
 class Commentaire
 {
@@ -15,7 +13,24 @@ class Commentaire
     private ?string $dateCommentaire = null;
     private ?string $statut = null;
     private ?int $publicationId = null;
+    private ?int $parentId = null;
     private ?int $utilisateurId = null;
+
+    public static function ajouter(PDO $db, int $pubId, int $auteur, string $contenu, int $parentId = 0): bool
+    {
+        return Publication::modifierDiscussion($db, $pubId, static function () use ($db, $contenu, $auteur, $parentId, $pubId) {
+            $requete = $db->prepare(
+                "INSERT INTO commentaire (contenu, publicationId, utilisateurId, parentId)
+                 SELECT ?, p.id, ?, c.id
+                   FROM publication p
+                   LEFT JOIN commentaire c ON c.id = ? AND c.publicationId = p.id AND c.parentId IS NULL AND c.statut <> 'masque'
+                   LEFT JOIN commentaire solution ON solution.id = p.solutionCommentaireId AND solution.publicationId = p.id
+                  WHERE p.id = ? AND solution.id IS NULL AND (? = 0 OR c.id IS NOT NULL)"
+            );
+            $requete->execute([$contenu, $auteur, $parentId, $pubId, $parentId]);
+            return $requete->rowCount() > 0;
+        });
+    }
 
     /** Crée l'objet à partir d'une ligne de la base (tableau associatif). */
     public static function fromArray(array $row): self
@@ -82,6 +97,11 @@ class Commentaire
     {
         $this->publicationId = $publicationId;
         return $this;
+    }
+
+    public function getParentId(): ?int
+    {
+        return $this->parentId;
     }
 
     public function getUtilisateurId(): ?int

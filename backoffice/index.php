@@ -83,6 +83,7 @@ $routes = [
     'publication-statut' => ['PublicationController', 'statut'],
     'publication-delete' => ['PublicationController', 'delete'],
     'commentaires' => ['CommentaireController', 'index'],
+    'commentaire-form' => ['CommentaireController', 'create'],
     'commentaire-edit' => ['CommentaireController', 'edit'],
     'commentaire-statut' => ['CommentaireController', 'statut'],
     'commentaire-delete' => ['CommentaireController', 'delete'],

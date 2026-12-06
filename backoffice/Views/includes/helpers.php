@@ -54,6 +54,7 @@ function groupOf(string $currentPage): string
       'publications' => 'Communauté',
       'publication-form' => 'Communauté',
       'commentaires' => 'Communauté',
+      'commentaire-form' => 'Communauté',
       'produits' => 'Boutique',
       'produit-edit' => 'Boutique',
       'produit-form' => 'Boutique',
