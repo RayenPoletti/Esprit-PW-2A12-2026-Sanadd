@@ -8,7 +8,14 @@ class RendezVousController extends Controller
 {
     /** Créneaux proposés (comme dans le Front Office) */
     public const CRENEAUX = ['08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00', '17:30'];
-
+   /** Changements de statut autorisés : le statut actuel mène seulement à ceux de sa liste */
+    private const TRANSITIONS = [
+        'en_attente' => ['confirme', 'refuse', 'annule'],
+        'confirme'   => ['termine', 'annule'],
+        'refuse'     => [],
+        'annule'     => [],
+        'termine'    => [],
+    ];
     private PDO $db;
 
     public function __construct()
@@ -143,6 +150,15 @@ class RendezVousController extends Controller
         $nouveau = (string) ($_POST['statut'] ?? '');
         if (!array_key_exists($nouveau, RendezVous::STATUTS)) {
             AuthController::flash('danger', 'Statut inconnu.');
+            $this->redirect('index.php?page=admin/rendezvous');
+        }
+        $rdv = $this->trouver((int) ($_POST['id'] ?? 0));
+        if (!in_array($nouveau, self::TRANSITIONS[$rdv->getStatut()] ?? [], true)) {
+            AuthController::flash('danger', 'Changement de statut impossible depuis « ' . $rdv->getLibelleStatut() . ' ».');
+            $this->redirect('index.php?page=admin/rendezvous');
+        }
+        if ($nouveau === 'termine' && !$rdv->estPasse()) {
+            AuthController::flash('danger', 'Un rendez-vous à venir ne peut pas être marqué comme terminé.');
             $this->redirect('index.php?page=admin/rendezvous');
         }
         $this->db->prepare('UPDATE rendez_vous SET statut = :s WHERE id = :id')->execute(['s' => $nouveau, 'id' => (int) ($_POST['id'] ?? 0)]);
