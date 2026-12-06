@@ -1,0 +1,106 @@
+/*
+ * Remplaçant léger de Bootstrap Icons pour le projet Sanad.
+ * Les classes « bi bi-... » des vues Medilab sont affichées avec les polices Font Awesome Free
+ * (lib/fontawesome-free). Si vous copiez le vrai dossier bootstrap-icons de Medilab ici,
+ * il remplace simplement ce fichier : rien d'autre à changer.
+ */
+.bi::before { display: inline-block; font-family: "Font Awesome 6 Free"; font-weight: 900; font-style: normal;
+  font-variant: normal; line-height: 1; text-rendering: auto; -webkit-font-smoothing: antialiased; vertical-align: -.125em; }
+.bi { font-style: normal; }
+.bi-b::before { font-family: "Font Awesome 6 Brands"; font-weight: 400; }
+.bi-activity::before { content: "\f83e"; }
+.bi-arrow-up-short::before { content: "\f062"; }
+.bi-bag-heart::before { content: "\f290"; }
+.bi-chat-heart::before { content: "\f086"; }
+.bi-check2::before { content: "\f00c"; }
+.bi-chevron-right::before { content: "\f054"; }
+.bi-clipboard2-check::before { content: "\f46c"; }
+.bi-egg-fried::before { content: "\f7fb"; }
+.bi-envelope::before { content: "\f0e0"; }
+.bi-facebook::before { content: "\f09a"; font-family: "Font Awesome 6 Brands"; font-weight: 400; }
+.bi-geo-alt::before { content: "\f3c5"; }
+.bi-gift::before { content: "\f06b"; }
+.bi-heart-pulse::before { content: "\f21e"; }
+.bi-instagram::before { content: "\f16d"; font-family: "Font Awesome 6 Brands"; font-weight: 400; }
+.bi-linkedin::before { content: "\f08c"; font-family: "Font Awesome 6 Brands"; font-weight: 400; }
+.bi-list::before { content: "\f0c9"; }
+.bi-moon-stars::before { content: "\f186"; }
+.bi-patch-check::before { content: "\f058"; }
+.bi-person-arms-up::before { content: "\f183"; }
+.bi-person-circle::before { content: "\f2bd"; }
+.bi-person-vcard::before { content: "\f2c2"; }
+.bi-person-walking::before { content: "\f554"; }
+.bi-search-heart::before { content: "\f002"; }
+.bi-telephone::before { content: "\f095"; }
+.bi-twitter-x::before { content: "\e61b"; font-family: "Font Awesome 6 Brands"; font-weight: 400; }
+.bi-universal-access::before { content: "\f29a"; }
+.bi-wind::before { content: "\f72e"; }
+.bi-x::before { content: "\f00d"; }
+
+/* Icônes ajoutées pour la version 2 (espace pro, sécurité, carte) */
+.bi-arrow-right::before { content: "\f061"; }
+.bi-box-arrow-right::before { content: "\f2f5"; }
+.bi-calendar-check::before { content: "\f274"; }
+.bi-calendar-day::before { content: "\f783"; }
+.bi-calendar-heart::before { content: "\f271"; }
+.bi-calendar-range::before { content: "\f784"; }
+.bi-calendar-week::before { content: "\f784"; }
+.bi-calendar-x::before { content: "\f273"; }
+.bi-camera::before { content: "\f030"; }
+.bi-camera-fill::before { content: "\f030"; }
+.bi-check-lg::before { content: "\f00c"; }
+.bi-check2-all::before { content: "\f560"; }
+.bi-check2-square::before { content: "\f14a"; }
+.bi-chevron-left::before { content: "\f053"; }
+.bi-clock::before { content: "\f017"; }
+.bi-crosshair::before { content: "\f05b"; }
+.bi-emoji-smile::before { content: "\f118"; }
+.bi-exclamation-octagon::before { content: "\f06a"; }
+.bi-file-medical::before { content: "\f477"; }
+.bi-fingerprint::before { content: "\f577"; }
+.bi-hospital::before { content: "\f0f8"; }
+.bi-hourglass-split::before { content: "\f252"; }
+.bi-inbox::before { content: "\f01c"; }
+.bi-info-circle::before { content: "\f05a"; }
+.bi-key::before { content: "\f084"; }
+.bi-map::before { content: "\f279"; }
+.bi-people::before { content: "\f500"; }
+.bi-person-badge::before { content: "\f2c1"; }
+.bi-person-heart::before { content: "\f4be"; }
+.bi-phone::before { content: "\f3cf"; }
+.bi-plus-lg::before { content: "\f067"; }
+.bi-save::before { content: "\f0c7"; }
+.bi-shield-check::before { content: "\f3ed"; }
+.bi-shield-lock::before { content: "\f023"; }
+.bi-speedometer2::before { content: "\f625"; }
+.bi-star-fill::before { content: "\f005"; }
+.bi-stars::before { content: "\f72b"; }
+.bi-sun::before { content: "\f185"; }
+.bi-trash::before { content: "\f1f8"; }
+.bi-upload::before { content: "\f093"; }
+.bi-wifi-off::before { content: "\f1eb"; }
+.bi-x-lg::before { content: "\f00d"; }
+.bi-google::before { content: "\f1a0"; font-family: "Font Awesome 6 Brands"; font-weight: 400; }
+.bi-bag::before { content: "\f290"; }
+.bi-person::before { content: "\f007"; }
+.bi-search::before { content: "\f002"; }
+.bi-clipboard::before { content: "\f328"; }
+.bi-wrench::before { content: "\f0ad"; }
+.bi-question-circle::before { content: "\f059"; }
+.bi-house::before { content: "\f015"; }
+.bi-arrow-left::before { content: "\f060"; }
+.bi-trophy::before { content: "\f091"; }
+.bi-exclamation-triangle::before { content: "\f071"; }
+.bi-check-circle-fill::before { content: "\f058"; }
+.bi-x-circle-fill::before { content: "\f057"; }
+.bi-tools::before { content: "\f7d9"; }
+.bi-hourglass::before { content: "\f254"; }
+.bi-list-check::before { content: "\f0ae"; }
+.bi-flag::before { content: "\f024"; }
+.bi-award::before { content: "\f559"; }
+.bi-arrow-repeat::before { content: "\f2f9"; }
+.bi-printer::before { content: "\f02f"; }
+.bi-bar-chart::before { content: "\f080"; }
+.bi-arrow-up::before { content: "\f062"; }
+.bi-arrow-down::before { content: "\f063"; }
+.bi-funnel::before { content: "\f0b0"; }

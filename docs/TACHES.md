@@ -46,7 +46,32 @@
 
 | Tâche | Module | Responsable |
 |---|---|---|
-| Ajout des fichiers du template Medilab (assets/vendor) | general | Toute l’équipe |
+
+## v2 · Corrections demandées par le tuteur (à déplacer en Done une fois fusionnées)
+
+| Tâche | Module | Responsable |
+|---|---|---|
+| v2 · Structure MVC unique (site + administration dans un seul index.php) | general | Toute l’équipe |
+| v2 · Nouveau design du site (clair / sombre, animations) | general | Toute l’équipe |
+| v2 · Sécurité des sessions : empreinte, régénération, durée max, anti force brute | module-commun | Rayen Poletti |
+| v2 · Inscription membre / aidant / professionnel avec photo de la carte professionnelle | module-commun | Aziz Kouki |
+| v2 · Connexion avec Google (OAuth 2.0) | module-commun | Karim Bousetta |
+| v2 · Face ID / empreinte (passkeys WebAuthn) + page Sécurité | module-commun | Karim Bousetta |
+| v2 · Recherche instantanée dans les listes de l’administration | module-commun | Houssem Hafsi |
+| v2 · Recherche dynamique + carte des cabinets (Leaflet / OpenStreetMap) | module-2 | Aziz Kouki |
+| v2 · Espace professionnel : tableau de bord, rendez-vous à accepter, agenda, tâches, cabinet | module-2 | Aziz Kouki |
+| v2 · Vérification des professionnels par l’administrateur | module-2 | Aziz Kouki |
+| Module 1 · Grille d’audit de 18 critères, mesures et photo | module-1 | Rayen Poletti |
+| Module 1 · CRUD Intervention (plan de travaux) | module-1 | Rayen Poletti |
+| Module 1 · Travaux créés automatiquement à la validation d’un audit | module-1 | Rayen Poletti |
+| Module 1 · Contre-audit après travaux et pages publiques Lieux / fiche lieu | module-1 | Rayen Poletti |
+| Module 1 · Statistiques d’accessibilité (graphiques) | module-1 | Rayen Poletti |
+| Module 1 · Carte des lieux et filtre par score | module-1 | Rayen Poletti |
+| Module 1 · Rapport d’accessibilité imprimable (PDF) | module-1 | Rayen Poletti |
+| Module 1 · Badges des ambassadeurs | module-1 | Rayen Poletti |
+| Module 1 · Comparaison de deux audits d’un lieu | module-1 | Rayen Poletti |
+| Module 1 · Règles : propre cabinet, urgences oubliées, audit de plus d’un an | module-1 | Rayen Poletti |
+| Module 1 · Tri et pagination des audits (administration) | module-1 | Rayen Poletti |
 
 ## Todo
 
