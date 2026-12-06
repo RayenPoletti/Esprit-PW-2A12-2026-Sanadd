@@ -8,10 +8,16 @@ $libelleCommentaire = $parentId ? 'Votre réponse' : 'Votre commentaire';
   <input type="hidden" name="publicationId" value="<?= $pid ?>">
   <?php if ($parentId): ?><input type="hidden" name="parentId" value="<?= $parentId ?>"><?php endif; ?>
   <div class="sanad-commentaire-saisie">
-    <label class="visually-hidden" for="<?= $champId ?>"><?= e($libelleCommentaire) ?></label>
-    <input type="text" class="form-control<?= invalide($erreurs, $champCommentaire) ?>" id="<?= $champId ?>"
-           name="commentaire" value="<?= e($old[$champCommentaire] ?? '') ?>" placeholder="<?= e($libelleCommentaire) ?>…"
-           aria-describedby="erreur-<?= $champId ?>" data-label="<?= e($libelleCommentaire) ?>" data-required data-minlength="2" data-maxlength="500">
+    <?php
+    $dansAdmin = false;
+    $idChamp = $champId;
+    $cleErreur = $champCommentaire;
+    $classeLibelleCommentaire = 'visually-hidden';
+    $libelleChamp = $libelleCommentaire;
+    $valeurChamp = $old[$champCommentaire] ?? '';
+    $lignesChamp = 0;
+    require __DIR__ . '/../../../communaute/Views/commentaire-champ.php';
+    ?>
     <button class="btn btn-sm sanad-btn" type="submit">Envoyer</button>
   </div>
   <div class="sanad-erreur" id="erreur-<?= $champId ?>" data-error-for="commentaire"><?= e($erreurs[$champCommentaire] ?? '') ?></div>

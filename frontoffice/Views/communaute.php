@@ -129,7 +129,7 @@ $currentPage = 'communaute';
               <?php endif; ?>
               <?php if ($l['typeMedia']): ?>
                 <div class="sanad-publication-media">
-                  <?php $typeMedia = $l['typeMedia']; $idMedia = $pid; require __DIR__ . '/includes/publication-media.php'; ?>
+                  <?php $typeMedia = $l['typeMedia']; $idMedia = $pid; require __DIR__ . '/../../communaute/Views/publication-media.php'; ?>
                 </div>
               <?php endif; ?>
               <?php if ($solutionId): ?>

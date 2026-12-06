@@ -21,7 +21,18 @@ $action = $commentaire
           <p class="mb-4 text-sm text-gray-500 sm:col-span-2">Aucune discussion ouverte pour le moment.</p>
         <?php endif; ?>
       <?php endif; ?>
-      <?= champZone($erreurs, $old, 'contenu', 'Commentaire *', 'data-label="Le commentaire" data-required data-minlength="2" data-maxlength="500"') ?>
+      <div class="sm:col-span-2">
+        <?php
+        $dansAdmin = true;
+        $idChamp = $cleErreur = 'contenu';
+        $classeLibelleCommentaire = CLASSE_LIBELLE;
+        $libelleChamp = 'Commentaire';
+        $valeurChamp = $old['contenu'] ?? '';
+        $lignesChamp = 4;
+        require __DIR__ . '/../../communaute/Views/commentaire-champ.php';
+        ?>
+        <div id="erreur-contenu"><?= zoneErreur($erreurs, 'contenu') ?></div>
+      </div>
     </div>
     <div class="mt-6 flex flex-wrap items-center gap-3">
       <button type="submit" class="inline-flex items-center justify-center rounded-lg bg-brand-500 px-4 py-3 text-sm font-medium text-white shadow-theme-xs hover:bg-brand-600"><?= $commentaire ? 'Enregistrer' : 'Ajouter le commentaire' ?></button>

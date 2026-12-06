@@ -12,14 +12,13 @@ $action = $publication
       <?= bandeauFlash(['type' => 'danger', 'message' => $erreurs['_form']]) ?>
     <?php endif; ?>
     <div class="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
-      <?= champ($erreurs, $old, 'titre', 'Titre', 'maxlength="120" data-label="Le titre" data-required data-maxlength="120"') ?>
-      <?= champListe($erreurs, $old, 'categorie', 'Catégorie', Publication::CATEGORIES, 'data-label="La catégorie" data-required') ?>
+      <?php $dansAdmin = true; require __DIR__ . '/../../communaute/Views/publication-champs.php'; ?>
       <?= champListe($erreurs, $old, 'statut', 'Statut', Publication::STATUTS, 'data-label="Le statut" data-required', '', '') ?>
       <?= champZone($erreurs, $old, 'contenu', $typeMedia ? 'Description facultative' : 'Contenu',
           'data-label="Le contenu" data-maxlength="2000"' . ($typeMedia ? '' : ' data-required data-minlength="10"')) ?>
       <?php if ($typeMedia): ?>
         <div class="sanad-admin-media">
-          <?php $idMedia = (int) $publication->getId(); require __DIR__ . '/includes/communaute-media.php'; ?>
+          <?php $idMedia = (int) $publication->getId(); require __DIR__ . '/../../communaute/Views/publication-media.php'; ?>
         </div>
       <?php endif; ?>
     </div>
