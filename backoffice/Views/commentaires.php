@@ -13,8 +13,8 @@ $td = CLASSE_CELLULE;
   <?php endforeach; ?>
 </div>
 <div class="rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-white/3">
-  <?= enteteListe('Commentaires', count($lignes) . ' commentaire(s)', 'commentaires', null, 'index.php?page=commentaire-form', 'Ajouter un commentaire') ?>
-  <?= debutTableau(['Auteur', 'Commentaire', 'Titre de la publication', 'Date', 'Statut', 'Actions']) ?>
+  <?= enteteListe('Commentaires', count($lignes) . ' commentaire(s) · écrits par les membres sur le site · Module 4 · Houssem Hafsi', 'commentaires') ?>
+  <?= debutTableau(['Auteur', 'Commentaire', 'Sur la publication', 'Date', 'Statut', 'Actions']) ?>
     <?php foreach ($lignes as $ligne): $p = $ligne['commentaire']; ?>
       <tr class="transition hover:bg-gray-50/50 dark:hover:bg-white/2">
         <td class="<?= $td ?>"><span class="font-medium text-gray-800 dark:text-white/90"><?= e($ligne['auteur']) ?></span></td>
@@ -26,7 +26,7 @@ $td = CLASSE_CELLULE;
           <?php if ($p->getStatut() !== 'publie'): ?><?= boutonAction('index.php?page=commentaire-statut', (int) $p->getId(), $csrfToken, 'Publier', 'succes', '', ['statut' => 'publie']) ?><?php endif; ?>
           <?php if ($p->getStatut() !== 'masque'): ?><?= boutonAction('index.php?page=commentaire-statut', (int) $p->getId(), $csrfToken, 'Masquer', 'neutre', '', ['statut' => 'masque']) ?><?php endif; ?>
           <?= boutonModifier('index.php?page=commentaire-edit&id=' . (int) $p->getId()) ?>
-          <?= boutonAction('index.php?page=commentaire-delete', (int) $p->getId(), $csrfToken, 'Supprimer', 'danger', 'Supprimer ce commentaire et ses réponses éventuelles ?') ?>
+          <?= boutonAction('index.php?page=commentaire-delete', (int) $p->getId(), $csrfToken, 'Supprimer', 'danger', 'Supprimer ce commentaire ?') ?>
         </div></td>
       </tr>
     <?php endforeach; ?>

@@ -51,20 +51,3 @@ function champCsrf(string $csrf): string
 {
     return '<input type="hidden" name="csrf_token" value="' . e($csrf) . '">';
 }
-
-function iconeCommunaute(string $nom): string
-{
-    $trace = match ($nom) {
-        'ajouter' => 'M12 5v14M5 12h14',
-        'adore' => 'M20.8 8.6c0 4.2-6 8.4-8.8 11-2.8-2.6-8.8-6.8-8.8-11a4.6 4.6 0 0 1 8.8-2 4.6 4.6 0 0 1 8.8 2Z',
-        'pas_daccord' => 'M8 4H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h3m0-10h9.4a2 2 0 0 1 2 1.7l1.1 7a2 2 0 0 1-2 2.3h-3.7v4a2 2 0 0 1-2 2L8 14V4Z',
-        'texte' => 'M4 6h16M4 12h16M4 18h10',
-        'vocal' => 'M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 10v1a7 7 0 0 0 14 0v-1m-7 8v3m-3 0h6',
-        'photo' => 'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm-2 13 5-5 4 4 3-3 6 5M15 9h.01',
-        'repondre' => 'M9 10h8a4 4 0 0 1 0 8h-2M9 10l4-4M9 10l4 4',
-        'commenter' => 'M20.5 11.5a7.5 7.5 0 0 1-7.5 7.5h-2l-5 2v-4.5a7.5 7.5 0 0 1 5-12.5h2a7.5 7.5 0 0 1 7.5 7.5Z',
-    };
-    return '<svg class="sanad-icone-fil" aria-hidden="true" viewBox="0 0 24 24" fill="none" '
-        . 'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
-        . '<path d="' . $trace . '"/></svg>';
-}

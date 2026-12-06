@@ -10,7 +10,7 @@ $typeSaisi = isset(MediaPublication::TYPES[$typeSaisi]) ? $typeSaisi : 'texte';
   </summary>
   <form id="form-publication" class="sanad-card mt-3" action="index.php?page=communaute-publier" method="post" enctype="multipart/form-data" data-validate novalidate>
     <?= champCsrf($csrfToken) ?>
-    <?php require __DIR__ . '/../../../communaute/Views/publication-champs.php'; ?>
+    <?php require __DIR__ . '/publication-champs.php'; ?>
     <fieldset>
       <legend class="h6 mb-2">Format de la publication</legend>
       <div class="sanad-formats">

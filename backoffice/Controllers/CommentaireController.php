@@ -22,7 +22,7 @@ class CommentaireController extends Controller
             $statut = '';
         }
         // Jointure Commentaire → Publication et Commentaire → Utilisateur
-        $sql = 'SELECT c.*, u.prenom, u.nom, p.titre AS publicationTitre
+        $sql = 'SELECT c.*, u.prenom, u.nom, p.contenu AS publicationContenu
                   FROM commentaire c INNER JOIN utilisateur u ON u.id = c.utilisateurId INNER JOIN publication p ON p.id = c.publicationId';
         $params = [];
         if ($statut !== '') {
@@ -32,58 +32,8 @@ class CommentaireController extends Controller
         $stmt = $this->db->prepare($sql . ' ORDER BY c.dateCommentaire DESC');
         $stmt->execute($params);
         $lignes = array_map(fn($r) => ['commentaire' => Commentaire::fromArray($r), 'auteur' => trim($r['prenom'] . ' ' . $r['nom']),
-            'publication' => trim($r['publicationTitre']) !== '' ? $r['publicationTitre'] : 'Publication sans titre #' . $r['publicationId']], $stmt->fetchAll());
+            'publication' => mb_strimwidth($r['publicationContenu'], 0, 60, '…')], $stmt->fetchAll());
         $this->render('commentaires', ['lignes' => $lignes, 'statut' => $statut, 'csrfToken' => $this->csrf(), 'flash' => AuthController::prendreFlash()]);
-    }
-
-    public function create(): void
-    {
-        $this->page = 'commentaires';
-        $this->title = 'Ajouter un commentaire | Sanad Back Office';
-        $publications = [];
-        $lignes = $this->db->query(
-            "SELECT p.id, p.titre FROM publication p
-               LEFT JOIN commentaire solution ON solution.id = p.solutionCommentaireId AND solution.publicationId = p.id
-              WHERE p.statut <> 'masque' AND solution.id IS NULL
-              ORDER BY p.datePublication DESC, p.id DESC"
-        );
-        foreach ($lignes as $ligne) {
-            $publications[$ligne['id']] = trim($ligne['titre']) !== '' ? $ligne['titre'] : 'Publication sans titre #' . $ligne['id'];
-        }
-
-        $old = [];
-        $erreurs = [];
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $old = $this->saisie(['publicationId', 'contenu']);
-            if (!(new AuthController())->verifyCsrfToken(is_string($_POST['csrf_token'] ?? null) ? $_POST['csrf_token'] : null)) {
-                $erreurs['_form'] = 'Jeton de sécurité invalide. Rechargez la page et réessayez.';
-            } else {
-                $v = new Validator($old);
-                $v->obligatoire('contenu', 'Le commentaire')->longueurMin('contenu', 2, 'Le commentaire')
-                    ->longueurMax('contenu', 500, 'Le commentaire');
-                $publicationId = filter_var($old['publicationId'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
-                $erreurs = $v->erreurs();
-                if (!$publicationId || !isset($publications[$publicationId])) {
-                    $erreurs['publicationId'] = 'Choisissez une publication dont la discussion est ouverte.';
-                }
-
-                if (!$erreurs) {
-                    if (Commentaire::ajouter($this->db, $publicationId, (int) $_SESSION['user_id'], $v->valeur('contenu'))) {
-                        AuthController::flash('success', 'Commentaire ajouté.');
-                        $this->redirect('index.php?page=commentaires');
-                    }
-                    $erreurs['publicationId'] = 'Cette discussion est fermée ou indisponible.';
-                }
-            }
-        }
-
-        $this->render('commentaire_form', [
-            'commentaire' => null,
-            'publications' => $publications,
-            'old' => $old,
-            'erreurs' => $erreurs,
-            'csrfToken' => $this->csrf(),
-        ]);
     }
 
     public function edit(): void
@@ -102,7 +52,7 @@ class CommentaireController extends Controller
         $erreurs = [];
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $old = $this->saisie(['contenu', 'statut']);
-            if (!(new AuthController())->verifyCsrfToken(is_string($_POST['csrf_token'] ?? null) ? $_POST['csrf_token'] : null)) {
+            if (!(new AuthController())->verifyCsrfToken($_POST['csrf_token'] ?? null)) {
                 $erreurs['_form'] = 'Jeton de sécurité invalide. Rechargez la page et réessayez.';
             } else {
                 $v = new Validator($_POST);
@@ -138,7 +88,7 @@ class CommentaireController extends Controller
     {
         $this->exigerPostValide('index.php?page=commentaires');
         $this->db->prepare('DELETE FROM commentaire WHERE id = :id')->execute(['id' => (int) ($_POST['id'] ?? 0)]);
-        AuthController::flash('success', 'Commentaire supprimé avec ses réponses éventuelles.');
+        AuthController::flash('success', 'Commentaire supprimé.');
         $this->redirect('index.php?page=commentaires');
     }
 }

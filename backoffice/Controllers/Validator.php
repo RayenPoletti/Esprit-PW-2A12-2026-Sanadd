@@ -171,13 +171,6 @@ class Validator
         return $this;
     }
 
-    public function metadonneesPublication(): self
-    {
-        return $this->obligatoire('titre', 'Le titre')
-            ->longueurMax('titre', 120, 'Le titre')
-            ->dansListe('categorie', array_keys(Publication::CATEGORIES), 'La catégorie');
-    }
-
     public function longueurMin(string $champ, int $min, string $libelle): self
     {
         if (!$this->vide($champ) && mb_strlen($this->valeur($champ)) < $min) {

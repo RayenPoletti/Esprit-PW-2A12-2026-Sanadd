@@ -11,12 +11,7 @@ declare(strict_types=1);
 // Configuration (base de données, session, sécurité)
 require_once __DIR__ . '/config.php';
 
-// Modèles du module Communauté, partagés entre les deux espaces.
-require_once __DIR__ . '/../communaute/Models/Publication.php';
-require_once __DIR__ . '/../communaute/Models/Commentaire.php';
-require_once __DIR__ . '/../communaute/Models/MediaPublication.php';
-
-// Modèles propres à cet espace
+// Modèles : une classe par entité du diagramme de classes
 foreach (glob(__DIR__ . '/Models/*.php') as $modele) {
     require_once $modele;
 }
@@ -88,7 +83,6 @@ $routes = [
     'publication-statut' => ['PublicationController', 'statut'],
     'publication-delete' => ['PublicationController', 'delete'],
     'commentaires' => ['CommentaireController', 'index'],
-    'commentaire-form' => ['CommentaireController', 'create'],
     'commentaire-edit' => ['CommentaireController', 'edit'],
     'commentaire-statut' => ['CommentaireController', 'statut'],
     'commentaire-delete' => ['CommentaireController', 'delete'],

@@ -16,7 +16,7 @@ abstract class Controller
     /** Vérifie qu'une action arrive en POST avec un jeton CSRF valide ; sinon message et retour. */
     protected function exigerPostValide(string $urlRetour): void
     {
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !(new AuthController())->verifyCsrfToken(is_string($_POST['csrf_token'] ?? null) ? $_POST['csrf_token'] : null)) {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !(new AuthController())->verifyCsrfToken($_POST['csrf_token'] ?? null)) {
             AuthController::flash('danger', 'Action refusée : requête invalide. Rechargez la page et réessayez.');
             $this->redirect($urlRetour);
         }

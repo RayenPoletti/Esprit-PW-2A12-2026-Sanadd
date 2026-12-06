@@ -18,12 +18,7 @@ $td = CLASSE_CELLULE;
     <?php foreach ($lignes as $ligne): $p = $ligne['publication']; ?>
       <tr class="transition hover:bg-gray-50/50 dark:hover:bg-white/2">
         <td class="<?= $td ?>"><span class="font-medium text-gray-800 dark:text-white/90"><?= e($ligne['auteur']) ?></span></td>
-        <td class="<?= $td ?>"><strong><?= e($p->getTitre() !== '' ? $p->getTitre() : 'Publication sans titre') ?></strong>
-          <span class="block text-theme-xs"><?= e($p->getLibelleCategorie()) ?></span>
-          <span class="block max-w-sm truncate"><?= e($p->getContenu()) ?></span>
-          <?php if ($ligne['typeMedia']): ?>
-            <span class="text-theme-sm text-gray-500 dark:text-gray-400"><?= e(MediaPublication::TYPES[$ligne['typeMedia']]) ?></span>
-          <?php endif; ?></td>
+        <td class="<?= $td ?>"><span class="block max-w-sm truncate"><?= e($p->getContenu()) ?></span></td>
         <td class="<?= $td ?>"><?= e(dateFr($p->getDatePublication(), true)) ?></td>
         <td class="<?= $td ?>"><?= (int) $ligne['nbCommentaires'] ?></td>
         <td class="<?= $td ?>"><?= badge($p->getLibelleStatut(), couleurStatut((string) $p->getStatut())) ?></td>
@@ -31,7 +26,7 @@ $td = CLASSE_CELLULE;
           <?php if ($p->getStatut() !== 'publie'): ?><?= boutonAction('index.php?page=publication-statut', (int) $p->getId(), $csrfToken, 'Publier', 'succes', '', ['statut' => 'publie']) ?><?php endif; ?>
           <?php if ($p->getStatut() !== 'masque'): ?><?= boutonAction('index.php?page=publication-statut', (int) $p->getId(), $csrfToken, 'Masquer', 'neutre', '', ['statut' => 'masque']) ?><?php endif; ?>
           <?= boutonModifier('index.php?page=publication-edit&id=' . (int) $p->getId()) ?>
-          <?= boutonAction('index.php?page=publication-delete', (int) $p->getId(), $csrfToken, 'Supprimer', 'danger', 'Supprimer cette publication et ses médias, commentaires et réactions ?') ?>
+          <?= boutonAction('index.php?page=publication-delete', (int) $p->getId(), $csrfToken, 'Supprimer', 'danger', 'Supprimer cette publication et ses commentaires ?') ?>
         </div></td>
       </tr>
     <?php endforeach; ?>

@@ -14,15 +14,10 @@
       <form class="sanad-commentaire-formulaire" action="index.php?page=communaute-modifier-commentaire" method="post" data-validate novalidate>
         <?= champCsrf($csrfToken) ?>
         <input type="hidden" name="commentaireId" value="<?= $cid ?>">
-        <?php
-        $dansAdmin = false;
-        $idChamp = $cleErreur = $champModification;
-        $classeLibelleCommentaire = 'form-label';
-        $libelleChamp = 'Modifier mon commentaire';
-        $valeurChamp = $old[$champModification] ?? $c->getContenu();
-        $lignesChamp = 2;
-        require __DIR__ . '/../../../communaute/Views/commentaire-champ.php';
-        ?>
+        <label class="form-label" for="<?= $champModification ?>">Modifier mon commentaire</label>
+        <textarea id="<?= $champModification ?>" name="commentaire" class="form-control<?= invalide($erreurs, $champModification) ?>" rows="2"
+                  data-label="Votre commentaire" data-required data-minlength="2" data-maxlength="500"
+                  aria-describedby="erreur-<?= $champModification ?>"><?= e($old[$champModification] ?? $c->getContenu()) ?></textarea>
         <div class="sanad-erreur" id="erreur-<?= $champModification ?>" data-error-for="commentaire"><?= e($erreurs[$champModification] ?? '') ?></div>
         <button class="btn btn-sm sanad-btn mt-2" type="submit">Enregistrer</button>
       </form>
