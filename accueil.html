@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<!-- Maquette statique (HTML) de la page Views/index.php.
+     La version dynamique (base de données, sessions) est servie par index.php?page=accueil -->
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Accueil · Sanad</title>
+  <meta name="description" content="Sanad : la santé accessible, vérifiée par ceux qui la vivent.">
+  <meta name="theme-color" content="#0d9488">
+  <!-- Jeton CSRF lu par les scripts qui envoient des requêtes (passkeys, recherche) -->
+
+  <!-- Thème clair / sombre appliqué avant l'affichage (évite un flash blanc) -->
+  <script src="Views/assets/js/theme.js"></script>
+
+  <link href="Views/assets/img/sanad-icon.svg" rel="icon" type="image/svg+xml">
+
+  <!-- Police -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bibliothèques -->
+  <link href="Views/assets/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="Views/assets/lib/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="Views/assets/lib/fontawesome-free/css/all.min.css" rel="stylesheet">
+
+  <!-- Design Sanad -->
+  <link href="Views/assets/css/main.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- Écran de chargement (retiré par main.js) -->
+<div id="preloader" aria-hidden="true"><div class="sn-loader"><span></span><span></span><span></span></div></div>
+<a class="visually-hidden-focusable sn-skip" href="#contenu">Aller au contenu</a>
+
+<header id="header" class="sn-header">
+  <div class="container">
+    <nav class="sn-nav" aria-label="Navigation principale">
+      <a href="accueil.html" class="sn-logo">
+        <img src="Views/assets/img/sanad-icon.svg" alt="">
+        <span>Sanad</span>
+      </a>
+
+      <ul class="sn-menu" id="navmenu">
+        <li><a href="accueil.html" class="active">Accueil</a></li>
+        <li><a href="professionnels.html" class="">Professionnels</a></li>
+        <li><a href="lieux.html" class="">Lieux</a></li>
+        <li><a href="programmes.html" class="">Programmes</a></li>
+        <li><a href="communaute.html" class="">Communauté</a></li>
+        <li><a href="boutique.html" class="">Boutique</a></li>
+                      </ul>
+
+      <div class="sn-actions">
+        <button type="button" class="sn-icon-btn" id="themeToggle" aria-label="Basculer le thème clair / sombre" title="Thème clair / sombre">
+          <i class="bi bi-moon-stars"></i>
+        </button>
+                  <a class="sn-btn sn-btn-ghost d-none d-sm-inline-flex" href="connexion.html">Connexion</a>
+          <a class="sn-btn sn-btn-primary" href="inscription.html">S’inscrire</a>
+                <button type="button" class="sn-icon-btn sn-burger d-xl-none mobile-nav-toggle" aria-label="Ouvrir ou fermer le menu" aria-controls="navmenu" aria-expanded="false">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+  <main class="main" id="contenu">
+
+    <!-- Héros -->
+    <section class="sn-hero">
+      <div class="container">
+                <div class="row align-items-center gy-5">
+          <div class="col-lg-6 sn-hero-texte">
+            <span class="sn-pill"><i class="bi bi-stars"></i> Santé et bien-être inclusifs</span>
+            <h1 class="mt-3">Chaque lieu de soin,<br><span class="sn-texte-degrade">vérifié sur place.</span></h1>
+            <p class="lead mt-3">Des patients ambassadeurs auditent l’accessibilité des cabinets. Votre passeport d’accessibilité est transmis au médecin avant chaque rendez-vous.</p>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <a href="professionnels.html" class="sn-btn sn-btn-primary"><i class="bi bi-geo-alt"></i> Trouver un cabinet</a>
+              <a href="inscription.html" class="sn-btn sn-btn-light"><i class="bi bi-hospital"></i> Je suis professionnel</a>
+            </div>
+            <div class="sn-stats">
+              <div><strong data-compteur="4">4</strong><span>professionnels vérifiés</span></div>
+              <div><strong data-compteur="5">5</strong><span>audits validés</span></div>
+              <div><strong data-compteur="3">3</strong><span>villes couvertes</span></div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="sn-hero-visuel" data-reveal>
+              <img src="Views/assets/img/hero-carte.svg" alt="Carte des cabinets accessibles vérifiés par les ambassadeurs">
+              <div class="sn-flottant f1"><i class="bi bi-patch-check"></i><div>Rampe et ascenseur<small>vérifiés par Amira, ambassadrice</small></div></div>
+              <div class="sn-flottant f2"><i class="bi bi-calendar-check"></i><div>RDV confirmé<small>passeport transmis au cabinet</small></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services en grille « bento » -->
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Tout pour se soigner <span class="sn-texte-degrade">sans obstacle</span></h2>
+          <p>Six services pensés avec et pour les personnes en situation de handicap, leurs aidants et les soignants.</p>
+        </div>
+        <div class="sn-bento">
+          <a href="professionnels.html" class="sn-card sn-card-hover large sn-degrade">
+            <span class="sn-icone sn-icone-verre"><i class="bi bi-map"></i></span>
+            <h3>Carte des cabinets accessibles</h3>
+            <p>Recherche instantanée, carte interactive et filtre selon votre passeport : seuls les lieux qui répondent à vos besoins s’affichent.</p>
+          </a>
+          <a href="#" class="sn-card sn-card-hover">
+            <span class="sn-icone"><i class="bi bi-person-vcard"></i></span>
+            <h3>Passeport</h3>
+            <p>Vos besoins déclarés une fois, envoyés au cabinet avant votre venue.</p>
+          </a>
+          <a href="#" class="sn-card sn-card-hover haute sn-sombre">
+            <span class="sn-icone"><i class="bi bi-clipboard2-check"></i></span>
+            <h3>Ambassadeurs</h3>
+            <p>Rampe, porte large, toilettes adaptées, accueil en langue des signes : vérifiés sur place. Chaque audit validé rapporte des points solidaires.</p>
+            <span class="mt-auto sn-pill align-self-start">+50 points par audit</span>
+          </a>
+          <a href="programmes.html" class="sn-card sn-card-hover">
+            <span class="sn-icone"><i class="bi bi-heart-pulse"></i></span>
+            <h3>Programmes</h3>
+            <p>Yoga sur chaise, gestion du stress… en audio, vidéo ou facile à lire.</p>
+          </a>
+          <a href="communaute.html" class="sn-card sn-card-hover">
+            <span class="sn-icone"><i class="bi bi-chat-heart"></i></span>
+            <h3>Communauté</h3>
+            <p>Conseils et témoignages entre patients et aidants, modérés.</p>
+          </a>
+          <a href="boutique.html" class="sn-card sn-card-hover">
+            <span class="sn-icone"><i class="bi bi-bag-heart"></i></span>
+            <h3>Boutique solidaire</h3>
+            <p>Matériel médical reconditionné ou donné, payable en dinars ou avec vos points solidaires.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comment ça marche -->
+    <section class="section pt-0">
+      <div class="container">
+        <div class="section-title">
+          <h2>Comment ça marche ?</h2>
+          <p>Trois étapes, sans paperasse.</p>
+        </div>
+        <div class="row gy-4 sn-etapes">
+          <div class="col-md-4"><div class="sn-card sn-etape h-100"><h3 class="h5">Créez votre compte</h3><p class="text-body-secondary mb-0">En 30 secondes, avec votre e-mail ou votre compte Google. Activez Face ID pour vous reconnecter sans mot de passe.</p></div></div>
+          <div class="col-md-4"><div class="sn-card sn-etape h-100"><h3 class="h5">Remplissez votre passeport</h3><p class="text-body-secondary mb-0">Fauteuil roulant, surdité, besoin d’un accompagnant : vous ne l’expliquerez plus à chaque fois.</p></div></div>
+          <div class="col-md-4"><div class="sn-card sn-etape h-100"><h3 class="h5">Prenez rendez-vous</h3><p class="text-body-secondary mb-0">Le professionnel accepte votre demande depuis son espace et se prépare à votre venue.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Appel aux professionnels -->
+    <section class="section pt-0">
+      <div class="container">
+        <div class="sn-cta" data-reveal>
+          <div class="row align-items-center gy-3">
+            <div class="col-lg-8">
+              <h2>Professionnel de santé ? Rejoignez Sanad.</h2>
+              <p class="mb-0">Inscrivez-vous avec votre carte professionnelle, placez votre cabinet sur la carte et gérez vos rendez-vous, votre agenda, vos patients et vos tâches depuis votre espace.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+              <a href="inscription.html" class="sn-btn sn-btn-light">Créer mon espace pro <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<footer id="footer" class="sn-footer">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-4">
+        <a href="accueil.html" class="sn-logo mb-3"><img src="Views/assets/img/sanad-icon.svg" alt=""><span>Sanad</span></a>
+        <p class="text-body-secondary">La santé accessible, vérifiée par ceux qui la vivent. « Sanad » veut dire « soutien » en arabe.</p>
+        <div class="d-flex gap-2">
+          <span class="sn-pill"><i class="bi bi-universal-access"></i> WCAG AA</span>
+          <span class="sn-pill"><i class="bi bi-shield-check"></i> Données protégées</span>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h4>Sanad</h4>
+        <ul>
+          <li><a href="accueil.html">Accueil</a></li>
+          <li><a href="#">Mon passeport</a></li>
+          <li><a href="#">Devenir ambassadeur</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="professionnels.html">Professionnels</a></li>
+          <li><a href="programmes.html">Programmes</a></li>
+          <li><a href="boutique.html">Boutique solidaire</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h4>Vous êtes professionnel de santé ?</h4>
+        <p class="text-body-secondary">Recevez des patients préparés grâce à leur passeport d’accessibilité et gérez vos rendez-vous en ligne.</p>
+        <a class="sn-btn sn-btn-outline" href="inscription.html">Créer mon espace pro <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="sn-footer-bas">
+      <span>© 2026 Sanad · Esprit School of Engineering · Projet Technologies Web 2A</span>
+      <span>Contact : contact@sanad.tn</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Bouton « haut de page » -->
+<a href="#" id="scroll-top" class="scroll-top" aria-label="Haut de page"><i class="bi bi-arrow-up-short"></i></a>
+
+<!-- Bibliothèques -->
+<script src="Views/assets/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Animations, menu, thème, recherche dynamique -->
+<script src="Views/assets/js/main.js"></script>
+<!-- Contrôle des saisies côté client (doublé par la validation PHP) -->
+<script src="Views/assets/js/validation.js"></script>
+
+</body>
+
+</html>

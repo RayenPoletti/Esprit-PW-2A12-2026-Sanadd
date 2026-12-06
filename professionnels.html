@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<!-- Maquette statique (HTML) de la page Views/professionnels.php.
+     La version dynamique (base de données, sessions) est servie par index.php?page=professionnels -->
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Professionnels · Sanad</title>
+  <meta name="description" content="Sanad : la santé accessible, vérifiée par ceux qui la vivent.">
+  <meta name="theme-color" content="#0d9488">
+  <!-- Jeton CSRF lu par les scripts qui envoient des requêtes (passkeys, recherche) -->
+
+  <!-- Thème clair / sombre appliqué avant l'affichage (évite un flash blanc) -->
+  <script src="Views/assets/js/theme.js"></script>
+
+  <link href="Views/assets/img/sanad-icon.svg" rel="icon" type="image/svg+xml">
+
+  <!-- Police -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bibliothèques -->
+  <link href="Views/assets/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="Views/assets/lib/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="Views/assets/lib/fontawesome-free/css/all.min.css" rel="stylesheet">
+  <!-- Leaflet : carte OpenStreetMap -->
+  <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" crossorigin="">
+
+  <!-- Design Sanad -->
+  <link href="Views/assets/css/main.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- Écran de chargement (retiré par main.js) -->
+<div id="preloader" aria-hidden="true"><div class="sn-loader"><span></span><span></span><span></span></div></div>
+<a class="visually-hidden-focusable sn-skip" href="#contenu">Aller au contenu</a>
+
+<header id="header" class="sn-header">
+  <div class="container">
+    <nav class="sn-nav" aria-label="Navigation principale">
+      <a href="accueil.html" class="sn-logo">
+        <img src="Views/assets/img/sanad-icon.svg" alt="">
+        <span>Sanad</span>
+      </a>
+
+      <ul class="sn-menu" id="navmenu">
+        <li><a href="accueil.html" class="">Accueil</a></li>
+        <li><a href="professionnels.html" class="active">Professionnels</a></li>
+        <li><a href="lieux.html" class="">Lieux</a></li>
+        <li><a href="programmes.html" class="">Programmes</a></li>
+        <li><a href="communaute.html" class="">Communauté</a></li>
+        <li><a href="boutique.html" class="">Boutique</a></li>
+                      </ul>
+
+      <div class="sn-actions">
+        <button type="button" class="sn-icon-btn" id="themeToggle" aria-label="Basculer le thème clair / sombre" title="Thème clair / sombre">
+          <i class="bi bi-moon-stars"></i>
+        </button>
+                  <a class="sn-btn sn-btn-ghost d-none d-sm-inline-flex" href="connexion.html">Connexion</a>
+          <a class="sn-btn sn-btn-primary" href="inscription.html">S’inscrire</a>
+                <button type="button" class="sn-icon-btn sn-burger d-xl-none mobile-nav-toggle" aria-label="Ouvrir ou fermer le menu" aria-controls="navmenu" aria-expanded="false">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+  <main class="main" id="contenu">
+    <div class="page-title">
+      <div class="heading">
+        <div class="container text-center">
+          <h1>Trouver un <span class="sn-texte-degrade">cabinet accessible</span></h1>
+          <p class="mb-0">Les critères viennent des audits des ambassadeurs, pas des déclarations des cabinets.</p>
+          <span class="sanad-module">Module 2 · Aziz Kouki · Professionnel ↔ RendezVous</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="section pt-2">
+      <div class="container">
+                <form class="sanad-card mb-4" action="#" method="get" role="search" id="formRecherche">
+          <input type="hidden" name="page" value="professionnels">
+          <div class="row g-2 align-items-center">
+            <div class="col-lg-5">
+              <div class="sn-recherche" id="zoneRecherche">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <label class="visually-hidden" for="q">Rechercher un professionnel, une spécialité, une ville</label>
+                <input type="search" class="form-control" id="q" name="q" value="" placeholder="Nom, spécialité, ville…" autocomplete="off" maxlength="60">
+                <span class="sn-recherche-etat"><span class="sn-mini-spinner"></span></span>
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-2"><label class="visually-hidden" for="specialite">Spécialité</label>
+              <select class="form-select" id="specialite" name="specialite"><option value="">Toutes spécialités</option>
+                <option >Cardiologie</option><option >Dermatologie</option><option >Médecine générale</option><option >Ophtalmologie</option><option >Kinésithérapie</option><option >Psychologie</option><option >Pédiatrie</option><option >Dentisterie</option>              </select></div>
+            <div class="col-sm-6 col-lg-2"><label class="visually-hidden" for="ville">Ville</label>
+              <select class="form-select" id="ville" name="ville"><option value="">Toutes les villes</option>
+                <option >Béja</option><option >Sousse</option><option >Tunis</option>              </select></div>
+            <div class="col-lg-3 d-flex align-items-center gap-2">
+                              <small class="text-body-secondary"><a href="#">Créez votre passeport</a> pour filtrer selon vos besoins.</small>
+                            <noscript><button class="sn-btn sn-btn-primary sn-btn-sm" type="submit">Rechercher</button></noscript>
+            </div>
+          </div>
+                  </form>
+
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <p class="small fw-semibold mb-2" id="compteurResultats" aria-live="polite">4 résultats</p>
+            <div class="sn-liste-pros d-grid gap-3" id="listePros">
+                              <article class="team-member sn-pro" data-id="2" tabindex="0">
+                  <div class="sanad-avatar" aria-hidden="true">MT</div>
+                  <div class="member-info flex-grow-1">
+                    <h2 class="h5 mb-0">Dr Mehdi Trabelsi</h2>
+                    <span>Dermatologie · Avenue Taieb Mhiri, El Menzah 6, Tunis</span>
+                    <p class="small mb-1 mt-1"><strong><i class="bi bi-star-fill text-warning"></i> 5 / 5</strong> · 1 audit(s)</p>
+                    <div class="d-flex flex-wrap gap-1">
+                      <span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Plain-pied ou rampe</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Porte de 90 cm ou plus</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Ascenseur (ou cabinet au rez-de-chaussée)</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Toilettes adaptées</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Place de parking PMR</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Accueil en langue des signes</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Cheminement sans obstacle jusqu’à l’entrée</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Porte automatique ou facile à ouvrir</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Couloirs larges (fauteuil)</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Sol antidérapant</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Bon éclairage</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Barres d’appui</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Signalétique en gros caractères ou braille</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Boucle magnétique (malentendants)</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Personnel formé au handicap</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Table d’examen réglable en hauteur</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Place pour fauteuil en salle d’attente</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Chiens guides acceptés</span>                    </div>
+                    <div class="mt-2 d-flex flex-wrap gap-2">
+                      <a href="#" class="sn-btn sn-btn-primary sn-btn-sm">Prendre rendez-vous</a>
+                                          </div>
+                  </div>
+                </article>
+                              <article class="team-member sn-pro" data-id="1" tabindex="0">
+                  <div class="sanad-avatar" aria-hidden="true">LB</div>
+                  <div class="member-info flex-grow-1">
+                    <h2 class="h5 mb-0">Dr Leila Ben Salah</h2>
+                    <span>Cardiologie · 12 rue de Marseille, Tunis</span>
+                    <p class="small mb-1 mt-1"><strong><i class="bi bi-star-fill text-warning"></i> 3,8 / 5</strong> · 1 audit(s)</p>
+                    <div class="d-flex flex-wrap gap-1">
+                      <span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Plain-pied ou rampe</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Porte de 90 cm ou plus</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Ascenseur (ou cabinet au rez-de-chaussée)</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Toilettes adaptées</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Place de parking PMR</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Cheminement sans obstacle jusqu’à l’entrée</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Couloirs larges (fauteuil)</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Sol antidérapant</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Bon éclairage</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Barres d’appui</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Personnel formé au handicap</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Place pour fauteuil en salle d’attente</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Chiens guides acceptés</span>                    </div>
+                    <div class="mt-2 d-flex flex-wrap gap-2">
+                      <a href="#" class="sn-btn sn-btn-primary sn-btn-sm">Prendre rendez-vous</a>
+                                          </div>
+                  </div>
+                </article>
+                              <article class="team-member sn-pro" data-id="3" tabindex="0">
+                  <div class="sanad-avatar" aria-hidden="true">SG</div>
+                  <div class="member-info flex-grow-1">
+                    <h2 class="h5 mb-0">Dr Sonia Gharbi</h2>
+                    <span>Médecine générale · 5 avenue Habib Bourguiba, Béja</span>
+                    <p class="small mb-1 mt-1"><strong><i class="bi bi-star-fill text-warning"></i> 2,3 / 5</strong> · 1 audit(s)</p>
+                    <div class="d-flex flex-wrap gap-1">
+                      <span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Plain-pied ou rampe</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Porte de 90 cm ou plus</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Toilettes adaptées</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Cheminement sans obstacle jusqu’à l’entrée</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Sol antidérapant</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Bon éclairage</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Place pour fauteuil en salle d’attente</span><span class="badge rounded-pill sanad-chip"><i class="bi bi-check2"></i> Chiens guides acceptés</span>                    </div>
+                    <div class="mt-2 d-flex flex-wrap gap-2">
+                      <a href="#" class="sn-btn sn-btn-primary sn-btn-sm">Prendre rendez-vous</a>
+                                          </div>
+                  </div>
+                </article>
+                              <article class="team-member sn-pro" data-id="4" tabindex="0">
+                  <div class="sanad-avatar" aria-hidden="true">KJ</div>
+                  <div class="member-info flex-grow-1">
+                    <h2 class="h5 mb-0">Dr Karim Jaziri</h2>
+                    <span>Kinésithérapie · 20 rue Ibn Khaldoun, Sousse</span>
+                    <p class="small mb-1 mt-1"><em>Pas encore audité</em></p>
+                    <div class="d-flex flex-wrap gap-1">
+                                          </div>
+                    <div class="mt-2 d-flex flex-wrap gap-2">
+                      <a href="#" class="sn-btn sn-btn-primary sn-btn-sm">Prendre rendez-vous</a>
+                                          </div>
+                  </div>
+                </article>
+                          </div>
+            <p class="text-center text-body-secondary py-4" id="aucunResultat" hidden><i class="bi bi-search fs-3 d-block mb-2"></i>Aucun cabinet ne correspond. Les ambassadeurs auditent de nouveaux lieux chaque semaine.</p>
+          </div>
+          <div class="col-lg-6">
+            <div class="sn-carte sticky-lg-top" style="top:110px" id="cartePros" aria-label="Carte des cabinets">
+              <div class="sn-carte-vide">Chargement de la carte…</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Données de départ de la carte (lues par recherche-pros.js) -->
+        <script type="application/json" id="donneesPros">[{"id":2,"nom":"Dr Mehdi Trabelsi","specialite":"Dermatologie","adresse":"Avenue Taieb Mhiri, El Menzah 6, Tunis","lat":36.842,"lng":10.17,"score":5},{"id":1,"nom":"Dr Leila Ben Salah","specialite":"Cardiologie","adresse":"12 rue de Marseille, Tunis","lat":36.8008,"lng":10.18,"score":3.8},{"id":3,"nom":"Dr Sonia Gharbi","specialite":"Médecine générale","adresse":"5 avenue Habib Bourguiba, Béja","lat":36.7256,"lng":9.1817,"score":2.3},{"id":4,"nom":"Dr Karim Jaziri","specialite":"Kinésithérapie","adresse":"20 rue Ibn Khaldoun, Sousse","lat":35.8256,"lng":10.636,"score":null}]</script>
+      </div>
+    </section>
+  </main>
+
+<footer id="footer" class="sn-footer">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-4">
+        <a href="accueil.html" class="sn-logo mb-3"><img src="Views/assets/img/sanad-icon.svg" alt=""><span>Sanad</span></a>
+        <p class="text-body-secondary">La santé accessible, vérifiée par ceux qui la vivent. « Sanad » veut dire « soutien » en arabe.</p>
+        <div class="d-flex gap-2">
+          <span class="sn-pill"><i class="bi bi-universal-access"></i> WCAG AA</span>
+          <span class="sn-pill"><i class="bi bi-shield-check"></i> Données protégées</span>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h4>Sanad</h4>
+        <ul>
+          <li><a href="accueil.html">Accueil</a></li>
+          <li><a href="#">Mon passeport</a></li>
+          <li><a href="#">Devenir ambassadeur</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="professionnels.html">Professionnels</a></li>
+          <li><a href="programmes.html">Programmes</a></li>
+          <li><a href="boutique.html">Boutique solidaire</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h4>Vous êtes professionnel de santé ?</h4>
+        <p class="text-body-secondary">Recevez des patients préparés grâce à leur passeport d’accessibilité et gérez vos rendez-vous en ligne.</p>
+        <a class="sn-btn sn-btn-outline" href="inscription.html">Créer mon espace pro <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="sn-footer-bas">
+      <span>© 2026 Sanad · Esprit School of Engineering · Projet Technologies Web 2A</span>
+      <span>Contact : contact@sanad.tn</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Bouton « haut de page » -->
+<a href="#" id="scroll-top" class="scroll-top" aria-label="Haut de page"><i class="bi bi-arrow-up-short"></i></a>
+
+<!-- Bibliothèques -->
+<script src="Views/assets/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Leaflet (carte) + nos fonctions de carte --><!-- Animations, menu, thème, recherche dynamique -->
+<script src="Views/assets/js/main.js"></script>
+<!-- Contrôle des saisies côté client (doublé par la validation PHP) -->
+<script src="Views/assets/js/validation.js"></script>
+
+</body>
+
+</html>

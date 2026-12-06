@@ -15,6 +15,7 @@ CREATE TABLE utilisateur (
   telephone VARCHAR(20) NOT NULL DEFAULT '',
   ville VARCHAR(50) NOT NULL DEFAULT '',
   role ENUM('membre','aidant','ambassadeur','professionnel','admin') NOT NULL DEFAULT 'membre',
+  googleId VARCHAR(64) NULL UNIQUE,
   statut ENUM('actif','bloque') NOT NULL DEFAULT 'actif',
   points INT NOT NULL DEFAULT 0,
   dateInscription TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -75,7 +76,8 @@ CREATE TABLE lieu (
   ville VARCHAR(50) NOT NULL,
   latitude DECIMAL(9,6) NULL,
   longitude DECIMAL(9,6) NULL,
-  scoreAccessibilite DECIMAL(3,1) NULL
+  scoreAccessibilite DECIMAL(3,1) NULL,
+  aReverifier TINYINT(1) NOT NULL DEFAULT 0  -- 1 = travaux terminés depuis le dernier audit validé : contre-audit demandé
 ) ENGINE=InnoDB;
 
 -- Audit · Module 1 · Rayen Poletti (Lieu 1 — 0..* Audit, réalisé par un ambassadeur)
@@ -88,13 +90,52 @@ CREATE TABLE audit (
   toilettesAdaptees TINYINT(1) NOT NULL DEFAULT 0,
   parkingPMR TINYINT(1) NOT NULL DEFAULT 0,
   accueilLSF TINYINT(1) NOT NULL DEFAULT 0,
+  -- critères ajoutés (v4) : accès extérieur, circulation, sanitaires, communication, soins
+  cheminement TINYINT(1) NOT NULL DEFAULT 0,
+  porteAuto TINYINT(1) NOT NULL DEFAULT 0,
+  couloirsLarges TINYINT(1) NOT NULL DEFAULT 0,
+  solAntiderapant TINYINT(1) NOT NULL DEFAULT 0,
+  eclairage TINYINT(1) NOT NULL DEFAULT 0,
+  barresAppui TINYINT(1) NOT NULL DEFAULT 0,
+  signaletique TINYINT(1) NOT NULL DEFAULT 0,
+  boucleMagnetique TINYINT(1) NOT NULL DEFAULT 0,
+  personnelForme TINYINT(1) NOT NULL DEFAULT 0,
+  tableReglable TINYINT(1) NOT NULL DEFAULT 0,
+  salleAttente TINYINT(1) NOT NULL DEFAULT 0,
+  chienGuide TINYINT(1) NOT NULL DEFAULT 0,
+  -- mesures relevées sur place
+  largeurPorte SMALLINT NULL,          -- en cm
+  nbMarches TINYINT NULL,              -- marches à l'entrée
+  noteAccueil TINYINT NULL,            -- 1 à 5
   commentaire TEXT NOT NULL,
   nbPhotos INT NOT NULL DEFAULT 0,
+  photo VARCHAR(100) NOT NULL DEFAULT '',
+  contreAudit TINYINT(1) NOT NULL DEFAULT 0,  -- 1 = audit validé alors que le lieu attendait un contre-audit après travaux
   statut ENUM('en_attente','valide','refuse') NOT NULL DEFAULT 'en_attente',
   lieuId INT NOT NULL,
   utilisateurId INT NOT NULL,
   CONSTRAINT fk_audit_lieu FOREIGN KEY (lieuId) REFERENCES lieu(id) ON DELETE CASCADE,
   CONSTRAINT fk_audit_utilisateur FOREIGN KEY (utilisateurId) REFERENCES utilisateur(id) ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+-- Intervention · Module 1 · Rayen Poletti : travaux à faire au cabinet (Lieu 1 — 0..* Intervention ;
+-- créée automatiquement à la validation d'un Audit qui révèle un manque : Audit 0..1 — 0..* Intervention)
+CREATE TABLE intervention (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  type ENUM('rampe','porte','ascenseur','sanitaires','parking','cheminement','signaletique','boucle_magnetique','formation','equipement','autre') NOT NULL,
+  titre VARCHAR(120) NOT NULL,
+  description TEXT NOT NULL,
+  priorite ENUM('urgente','haute','normale','basse') NOT NULL DEFAULT 'normale',
+  statut ENUM('a_faire','planifiee','en_cours','terminee','annulee') NOT NULL DEFAULT 'a_faire',
+  coutEstime DECIMAL(10,2) NULL,
+  datePrevue DATE NULL,
+  dateRealisation DATE NULL,
+  prestataire VARCHAR(100) NOT NULL DEFAULT '',
+  dateCreation DATETIME NOT NULL,
+  lieuId INT NOT NULL,
+  auditId INT NULL,
+  CONSTRAINT fk_intervention_lieu FOREIGN KEY (lieuId) REFERENCES lieu(id) ON DELETE CASCADE,
+  CONSTRAINT fk_intervention_audit FOREIGN KEY (auditId) REFERENCES audit(id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
 -- Professionnel · Module 2 · Aziz Kouki (exerce dans un Lieu)
@@ -105,8 +146,26 @@ CREATE TABLE professionnel (
   specialite VARCHAR(50) NOT NULL,
   telephone VARCHAR(20) NOT NULL,
   valide TINYINT(1) NOT NULL DEFAULT 0,
+  numeroOrdre VARCHAR(30) NOT NULL DEFAULT '',
+  carteProfessionnelle VARCHAR(100) NOT NULL DEFAULT '',
+  motifRefus VARCHAR(255) NOT NULL DEFAULT '',
+  description VARCHAR(500) NOT NULL DEFAULT '',
   lieuId INT NOT NULL,
-  CONSTRAINT fk_professionnel_lieu FOREIGN KEY (lieuId) REFERENCES lieu(id) ON DELETE RESTRICT
+  utilisateurId INT NULL UNIQUE,
+  CONSTRAINT fk_professionnel_lieu FOREIGN KEY (lieuId) REFERENCES lieu(id) ON DELETE RESTRICT,
+  CONSTRAINT fk_professionnel_utilisateur FOREIGN KEY (utilisateurId) REFERENCES utilisateur(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+-- Tâche · Module 2 · Aziz Kouki (liste de tâches de l'espace professionnel : Professionnel 1 — 0..* Tache)
+CREATE TABLE tache (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  titre VARCHAR(120) NOT NULL,
+  echeance DATE NULL,
+  priorite ENUM('basse','normale','haute') NOT NULL DEFAULT 'normale',
+  faite TINYINT(1) NOT NULL DEFAULT 0,
+  dateCreation TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  professionnelId INT NOT NULL,
+  CONSTRAINT fk_tache_professionnel FOREIGN KEY (professionnelId) REFERENCES professionnel(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
 -- RendezVous · Module 2 · Aziz Kouki (Professionnel 1 — 0..* RendezVous, pris par un Utilisateur)
@@ -114,7 +173,7 @@ CREATE TABLE rendez_vous (
   id INT AUTO_INCREMENT PRIMARY KEY,
   dateHeure DATETIME NOT NULL,
   motif VARCHAR(150) NOT NULL,
-  statut ENUM('en_attente','confirme','annule') NOT NULL DEFAULT 'en_attente',
+  statut ENUM('en_attente','confirme','refuse','annule','termine') NOT NULL DEFAULT 'en_attente',
   passeportTransmis TINYINT(1) NOT NULL DEFAULT 0,
   professionnelId INT NOT NULL,
   utilisateurId INT NOT NULL,
@@ -215,13 +274,52 @@ CREATE TABLE ligneCommande (
 --   admin@sanad.tn        / Admin@1234   → rôle admin  (Back Office)
 --   les autres comptes    / Membre@1234  → Front Office
 -- =====================================================================
+-- Sécurité (module commun)
+-- =====================================================================
+-- Passkey : clé d'accès WebAuthn (Face ID, Touch ID, Windows Hello, empreinte). Utilisateur 1 — 0..* Passkey
+-- On ne stocke QUE la clé publique : la donnée biométrique ne quitte jamais l'appareil.
+CREATE TABLE passkey (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  credentialId VARCHAR(255) NOT NULL UNIQUE,
+  clePublique TEXT NOT NULL,
+  compteur INT UNSIGNED NOT NULL DEFAULT 0,
+  nom VARCHAR(60) NOT NULL,
+  dateCreation TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  dernierUsage DATETIME NULL,
+  utilisateurId INT NOT NULL,
+  CONSTRAINT fk_passkey_utilisateur FOREIGN KEY (utilisateurId) REFERENCES utilisateur(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- Tentatives de connexion échouées (anti force brute : 5 échecs en 15 min = blocage temporaire)
+CREATE TABLE tentativeConnexion (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(150) NOT NULL,
+  ip VARCHAR(45) NOT NULL,
+  dateTentative TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_tentative_email (email),
+  INDEX idx_tentative_ip (ip)
+) ENGINE=InnoDB;
+
+-- Historique des connexions réussies (affiché dans « Mon compte › Sécurité »)
+CREATE TABLE journalConnexion (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  methode ENUM('motdepasse','google','passkey') NOT NULL,
+  ip VARCHAR(45) NOT NULL,
+  navigateur VARCHAR(255) NOT NULL DEFAULT '',
+  dateConnexion TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  utilisateurId INT NOT NULL,
+  CONSTRAINT fk_journal_utilisateur FOREIGN KEY (utilisateurId) REFERENCES utilisateur(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- =====================================================================
 INSERT INTO utilisateur (nom, prenom, email, motDePasse, telephone, ville, role, statut, points) VALUES
 ('Sanad', 'Admin', 'admin@sanad.tn', '$2y$10$5EKE9np7FqiQQLAjJzGc6eqLIbrYlOL12FZfCHmmScJALPtG5EqMu', '+216 71 000 000', 'Tunis', 'admin', 'actif', 0),
 ('Ben Ali', 'Amira', 'amira@exemple.tn', '$2y$10$DbLbBcoStQ4WZuFu7FA3wee9OKs14veYxueyEO6Ec/H8m5YMdLgN2', '+216 20 123 456', 'Tunis', 'ambassadeur', 'actif', 120),
 ('Mejri', 'Hédi', 'hedi@exemple.tn', '$2y$10$DbLbBcoStQ4WZuFu7FA3wee9OKs14veYxueyEO6Ec/H8m5YMdLgN2', '+216 22 456 789', 'Béja', 'membre', 'actif', 60),
 ('Kefi', 'Salma', 'salma@exemple.tn', '$2y$10$DbLbBcoStQ4WZuFu7FA3wee9OKs14veYxueyEO6Ec/H8m5YMdLgN2', '', 'Tunis', 'aidant', 'actif', 20),
 ('Ben Salah', 'Leila', 'leila@exemple.tn', '$2y$10$DbLbBcoStQ4WZuFu7FA3wee9OKs14veYxueyEO6Ec/H8m5YMdLgN2', '+216 98 765 432', 'Tunis', 'professionnel', 'actif', 0),
-('Toumi', 'Mourad', 'mourad@exemple.tn', '$2y$10$DbLbBcoStQ4WZuFu7FA3wee9OKs14veYxueyEO6Ec/H8m5YMdLgN2', '', 'Sfax', 'membre', 'bloque', 0);
+('Toumi', 'Mourad', 'mourad@exemple.tn', '$2y$10$DbLbBcoStQ4WZuFu7FA3wee9OKs14veYxueyEO6Ec/H8m5YMdLgN2', '', 'Sfax', 'membre', 'bloque', 0),
+('Haddad', 'Nizar', 'nizar@exemple.tn', '$2y$10$DbLbBcoStQ4WZuFu7FA3wee9OKs14veYxueyEO6Ec/H8m5YMdLgN2', '+216 55 321 654', 'Sousse', 'professionnel', 'actif', 0);
 
 INSERT INTO passeport (utilisateurId, fauteuilRoulant, mobiliteReduite, malvoyance, surdite, accompagneAidant, precisions, partageAutorise) VALUES
 (2, 1, 0, 0, 0, 1, 'Fauteuil manuel de 68 cm de large. Ma sœur m’accompagne.', 1),
@@ -247,31 +345,60 @@ INSERT INTO consultation (ficheId, professionnelId, dateConsultation, specialite
 
 -- =====================================================================
 -- Données de démonstration des modules 1 à 5
--- (utilisateurs : 1 admin, 2 Amira ambassadrice, 3 Hédi, 4 Salma, 5 Leila professionnelle, 6 Mourad bloqué)
+-- (utilisateurs : 1 admin, 2 Amira ambassadrice, 3 Hédi, 4 Salma, 5 Leila professionnelle, 6 Mourad bloqué, 7 Nizar professionnel en attente)
 -- =====================================================================
 INSERT INTO lieu (nom, adresse, ville, latitude, longitude, scoreAccessibilite) VALUES
-('Cabinet Ben Salah', '12 rue de Marseille', 'Tunis', 36.800800, 10.180000, 4.2),
+('Cabinet Ben Salah', '12 rue de Marseille', 'Tunis', 36.800800, 10.180000, 3.8),
 ('Clinique El Menzah', 'Avenue Taieb Mhiri, El Menzah 6', 'Tunis', 36.842000, 10.170000, 5.0),
-('Cabinet Gharbi', '5 avenue Habib Bourguiba', 'Béja', 36.725600, 9.181700, 2.5),
+('Cabinet Gharbi', '5 avenue Habib Bourguiba', 'Béja', 36.725600, 9.181700, 2.3),
 ('Centre Jaziri', '20 rue Ibn Khaldoun', 'Sousse', 35.825600, 10.636000, NULL),
-('Cabinet Chaouch', '8 rue de Rome', 'Bizerte', 37.274400, 9.873900, NULL);
+('Cabinet Chaouch', '8 rue de Rome', 'Bizerte', 37.274400, 9.873900, 1.5),
+('Cabinet Haddad', '14 avenue Léopold Senghor', 'Sousse', 35.830500, 10.630200, NULL);
+-- Cabinet Gharbi (lieu 3) : la place PMR a été créée après le dernier audit → contre-audit demandé
+UPDATE lieu SET aReverifier = 1 WHERE id = 3;
 
-INSERT INTO audit (lieuId, utilisateurId, dateAudit, rampe, porteLarge, ascenseur, toilettesAdaptees, parkingPMR, accueilLSF, commentaire, statut) VALUES
-(1, 2, '2026-10-12', 1, 1, 1, 1, 1, 0, 'Rampe à l’entrée, ascenseur large, toilettes adaptées au 1er étage. Pas d’accueil en langue des signes.', 'valide'),
-(2, 2, '2026-10-20', 1, 1, 1, 1, 1, 1, 'Clinique entièrement accessible, personnel formé à la langue des signes.', 'valide'),
-(3, 2, '2026-11-02', 1, 1, 0, 1, 0, 0, 'Cabinet au rez-de-chaussée mais pas de place de parking réservée.', 'valide'),
-(4, 2, '2026-11-15', 1, 0, 0, 0, 1, 0, 'Porte trop étroite pour un fauteuil (70 cm).', 'en_attente');
+INSERT INTO audit (lieuId, utilisateurId, dateAudit, rampe, porteLarge, ascenseur, toilettesAdaptees, parkingPMR, accueilLSF,
+  cheminement, porteAuto, couloirsLarges, solAntiderapant, eclairage, barresAppui, signaletique, boucleMagnetique, personnelForme, tableReglable, salleAttente, chienGuide,
+  largeurPorte, nbMarches, noteAccueil, commentaire, statut) VALUES
+(1, 2, '2026-10-12', 1, 1, 1, 1, 1, 0,  1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 1, 1,  95, 0, 4, 'Rampe à l’entrée, ascenseur large, toilettes adaptées au 1er étage. Pas d’accueil en langue des signes ni de boucle magnétique.', 'valide'),
+(2, 2, '2026-10-20', 1, 1, 1, 1, 1, 1,  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 110, 0, 5, 'Clinique entièrement accessible, personnel formé à la langue des signes.', 'valide'),
+(3, 2, '2026-11-02', 1, 1, 0, 1, 0, 0,  1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1,  90, 0, 4, 'Cabinet au rez-de-chaussée mais pas de place de parking réservée ni de barres d’appui aux toilettes.', 'valide'),
+(4, 2, '2026-11-15', 1, 0, 0, 0, 1, 0,  0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0,  70, 2, 3, 'Porte trop étroite pour un fauteuil (70 cm) et deux marches à l’entrée.', 'en_attente'),
+-- Cabinet Chaouch (lieu 5) : deux audits de 2025 → comparaison sur la fiche, et dernier audit de plus d'un an (« à revérifier »)
+(5, 2, '2025-03-08', 0, 0, 0, 0, 0, 0,  1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1,  75, 3, 2, 'Trois marches à l’entrée et porte étroite : inaccessible en fauteuil.', 'valide'),
+(5, 2, '2025-09-03', 1, 0, 0, 0, 1, 0,  1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1,  75, 0, 4, 'Une rampe a été posée et une place PMR créée. La porte reste trop étroite (75 cm).', 'valide');
 
-INSERT INTO professionnel (nom, prenom, specialite, telephone, valide, lieuId) VALUES
-('Ben Salah', 'Leila', 'Cardiologie', '+216 71 100 200', 1, 1),
-('Trabelsi', 'Mehdi', 'Dermatologie', '+216 71 300 400', 1, 2),
-('Gharbi', 'Sonia', 'Médecine générale', '+216 78 450 120', 1, 3),
-('Jaziri', 'Karim', 'Kinésithérapie', '+216 73 220 330', 1, 4),
-('Chaouch', 'Amel', 'Ophtalmologie', '+216 72 440 550', 0, 5);
+-- Plan de travaux (interventions) : créées à la validation des audits ci-dessus
+INSERT INTO intervention (type, titre, description, priorite, statut, coutEstime, datePrevue, dateRealisation, prestataire, dateCreation, lieuId, auditId) VALUES
+('formation', 'Former l’accueil à la langue des signes', 'Aucun membre de l’accueil ne signe (audit du 12/10/2026).', 'normale', 'planifiee', 500.00, '2026-12-14', NULL, 'Association Voix des Sourds', '2026-10-13 09:00:00', 1, 1),
+('boucle_magnetique', 'Installer une boucle magnétique à l’accueil', 'Pour les patients appareillés (audit du 12/10/2026).', 'normale', 'a_faire', 600.00, NULL, NULL, '', '2026-10-13 09:00:00', 1, 1),
+('parking', 'Créer une place de parking PMR', 'Aucune place réservée devant le cabinet (audit du 02/11/2026).', 'haute', 'terminee', 300.00, '2026-11-20', '2026-11-22', 'Municipalité de Sfax', '2026-11-03 10:00:00', 3, 3),
+('sanitaires', 'Poser des barres d’appui aux toilettes', 'Toilettes sans barres d’appui (audit du 02/11/2026).', 'haute', 'en_cours', 450.00, '2026-12-05', NULL, 'Plomberie Ben Amor', '2026-11-03 10:00:00', 3, 3),
+-- Travaux urgents oubliés (prévus il y a plus de 30 jours, jamais commencés) → alerte dans l'administration
+('porte', 'Élargir la porte d’entrée à 90 cm', 'Porte de 75 cm, infranchissable en fauteuil (audit du 03/09/2025).', 'urgente', 'a_faire', 1800.00, '2025-11-15', NULL, 'Menuiserie Chaouch', '2025-09-04 09:00:00', 5, 6);
+
+-- Leila (utilisateur 5) est reliée à sa fiche professionnelle : elle a accès à l'espace professionnel.
+-- Nizar (utilisateur 7) vient de s'inscrire : sa carte professionnelle attend la vérification de l'administrateur.
+INSERT INTO professionnel (nom, prenom, specialite, telephone, valide, numeroOrdre, carteProfessionnelle, description, lieuId, utilisateurId) VALUES
+('Ben Salah', 'Leila', 'Cardiologie', '+216 71 100 200', 1, 'CNOM-11842', '', 'Cardiologue, consultations adaptées aux personnes à mobilité réduite.', 1, 5),
+('Trabelsi', 'Mehdi', 'Dermatologie', '+216 71 300 400', 1, '', '', '', 2, NULL),
+('Gharbi', 'Sonia', 'Médecine générale', '+216 78 450 120', 1, '', '', '', 3, NULL),
+('Jaziri', 'Karim', 'Kinésithérapie', '+216 73 220 330', 1, '', '', '', 4, NULL),
+('Chaouch', 'Amel', 'Ophtalmologie', '+216 72 440 550', 0, '', '', '', 5, NULL),
+('Haddad', 'Nizar', 'Psychologie', '+216 55 321 654', 0, 'CNOM-20517', 'demo-carte-nizar.png', 'Psychologue clinicien.', 6, 7);
+
+INSERT INTO tache (titre, echeance, priorite, faite, professionnelId) VALUES
+('Rappeler Mme Ben Ali pour ses résultats', '2026-12-01', 'haute', 0, 1),
+('Commander une rampe amovible pour le cabinet', '2026-12-15', 'normale', 0, 1),
+('Mettre à jour mes horaires de décembre', NULL, 'basse', 1, 1);
 
 INSERT INTO rendez_vous (dateHeure, motif, statut, passeportTransmis, professionnelId, utilisateurId) VALUES
-('2026-12-03 10:00:00', 'Contrôle annuel', 'confirme', 1, 1, 2),
-('2026-12-10 15:30:00', 'Douleurs au genou', 'en_attente', 1, 4, 3);
+-- Dates en 2027 pour que les demandes restent « à venir » pendant toute l'année de projet
+('2027-01-14 10:00:00', 'Contrôle annuel', 'confirme', 1, 1, 2),
+('2027-01-20 15:30:00', 'Douleurs au genou', 'en_attente', 1, 4, 3),
+('2027-01-15 09:00:00', 'Essoufflement à l’effort', 'en_attente', 1, 1, 3),
+('2027-01-15 14:30:00', 'Suivi de tension', 'en_attente', 0, 1, 4),
+('2026-11-20 11:00:00', 'Bilan cardiaque', 'termine', 1, 1, 2);
 
 INSERT INTO programme (titre, description, niveau, formats) VALUES
 ('Yoga sur chaise', 'Des mouvements doux, assis, pour gagner en souplesse sans risque de chute.', 'Débutant', 'video,audio,facile'),

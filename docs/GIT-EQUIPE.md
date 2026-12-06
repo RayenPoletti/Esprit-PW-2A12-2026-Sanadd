@@ -16,14 +16,17 @@ Le propriétaire du dépôt doit avoir invité chaque membre (*Settings > Collab
 
 ## 1. Qui fait quoi (module commun)
 
+Le projet a **une seule structure MVC**, comme le workshop : un seul `Controllers/`, un seul `Models/`, un seul `Views/` (avec `assets/` et `includes/`), un seul `index.php`. Dans `Views/`, les pages d’administration commencent par `admin_` et celles de l’espace professionnel par `pro_`.
+
 | Partie | Fichiers | Branche | Responsable |
 |---|---|---|---|
-| Socle sécurité | `frontoffice/config.php`, `backoffice/config.php` | `commun-securite` | Rayen Poletti |
-| Authentification | `Controllers/AuthController.php` (les deux espaces), `frontoffice/Controllers/CompteController.php` (connexion/inscription), vues `connexion.php`, `inscription.php` | `commun-auth` | Aziz Kouki |
-| Rôles et accès | `frontoffice/index.php`, `backoffice/index.php`, les deux `403.php`, `navbar.php` | `commun-roles` | Rayen Marzougi |
-| CRUD utilisateurs (Back Office) | `backoffice/Controllers/UtilisateurController.php`, `PasseportController.php`, `DashboardController.php`, vues `utilisateurs.php`, `utilisateur_form.php`, `passeports.php` | `commun-crud-bo` | Houssem Hafsi |
-| Mon compte + passeport (Front Office) | `frontoffice/Controllers/PasseportController.php`, vues `compte.php`, `passeport.php` | `commun-compte-fo` | Karim Bousetta |
-| Contrôle de saisie | `Controllers/Validator.php`, `Views/assets/js/validation.js` (les deux espaces) | `commun-validation` | à se répartir |
+| Socle sécurité et sessions | `config.php`, `config.local.exemple.php`, `uploads/.htaccess` | `commun-securite` | Rayen Poletti |
+| Authentification | `Controllers/AuthController.php`, `Controllers/CompteController.php`, `Views/connexion.php`, `Views/inscription.php`, `Views/assets/js/inscription.js` | `commun-auth` | Aziz Kouki |
+| Rôles et accès | `index.php`, `Views/403.php`, `Views/404.php`, `Views/admin_403.php`, `Views/includes/navbar.php` | `commun-roles` | Rayen Marzougi |
+| CRUD utilisateurs (administration) | `Controllers/UtilisateurController.php`, `Controllers/DashboardController.php`, `Views/admin_utilisateurs.php`, `admin_utilisateur_form.php`, `admin_passeports.php`, `Views/assets/js/admin-recherche.js` | `commun-crud-admin` | Houssem Hafsi |
+| Mon compte, passeport, Face ID, Google | `Controllers/PasseportController.php`, `SecuriteController.php`, `PasskeyController.php`, `WebAuthn.php`, `GoogleController.php`, `Models/Passkey.php`, vues `compte.php`, `passeport.php`, `securite.php`, `google_config.php`, `assets/js/passkey.js` | `commun-compte` | Karim Bousetta |
+| Contrôle de saisie | `Controllers/Validator.php`, `Views/assets/js/validation.js` | `commun-validation` | à se répartir |
+| Design du site | `Views/assets/css/main.css`, `Views/assets/js/main.js`, `theme.js`, `Views/includes/*` (sans admin_), `Views/index.php`, maquettes `*.html` | `commun-design` | à se répartir |
 
 Ce découpage est une proposition : changez-le si vous voulez, mais gardez **une partie par personne**.
 
@@ -31,12 +34,12 @@ Ce découpage est une proposition : changez-le si vous voulez, mais gardez **une
 
 | Module | Branche | Fichiers |
 |---|---|---|
-| 1 · Rayen Poletti | `module-1-audits` | `backoffice/Controllers/LieuController.php`, `AuditController.php`, vues `lieux.php`, `lieu_form.php`, `audits.php`, `audit_form.php` · `frontoffice/Controllers/AuditController.php`, `Views/audits.php` · modèles `Lieu.php`, `Audit.php` (les deux espaces) |
-| 2 · Aziz Kouki | `module-2-rdv` | `backoffice/Controllers/ProfessionnelController.php`, `RendezVousController.php` + leurs 4 vues · `frontoffice/Controllers/ProfessionnelController.php`, `FicheMedicaleController.php`, vues `professionnels.php`, `rendezvous.php`, `fiche.php`, `patients.php`, `dossier.php`, `consultation_form.php` · modèles `Professionnel.php`, `RendezVous.php`, `FicheMedicale.php`, `Consultation.php` |
-| 3 · Rayen Marzougi | `module-3-programmes` | `backoffice/Controllers/ProgrammeController.php`, `SeanceController.php` + leurs 4 vues · `frontoffice/Controllers/ProgrammeController.php`, vues `programmes.php`, `programme.php` · modèles `Programme.php`, `Seance.php` |
-| 4 · Houssem Hafsi | `module-4-communaute` | `backoffice/Controllers/PublicationController.php`, `CommentaireController.php`, vues `publications.php`, `publication_form.php`, `commentaires.php`, `commentaire_form.php` · `frontoffice/Controllers/CommunauteController.php`, `Views/communaute.php` · modèles `Publication.php`, `Commentaire.php` |
-| 5 · Karim Bousetta | `module-5-boutique` | `backoffice/Controllers/ProduitController.php`, `CommandeController.php`, vues `produits.php`, `produit_form.php`, `commandes.php` · `frontoffice/Controllers/BoutiqueController.php`, vues `boutique.php`, `panier.php` · modèles `Produit.php`, `Commande.php` |
-| Commun | voir le tableau ci-dessus | `index.php` (routes), `Views/includes/*`, `config.php`, `Validator.php`, `database/sanad.sql`, `README.md` : **un seul membre à la fois**, en prévenant le groupe |
+| 1 · Rayen Poletti | `module-1-audits` | `Controllers/LieuController.php`, `AuditController.php`, `InterventionController.php` · `Models/Lieu.php`, `Audit.php`, `Intervention.php`, `Badge.php` · `Views/admin_lieux.php`, `admin_lieu_form.php`, `admin_audits.php`, `admin_audit_form.php`, `admin_interventions.php`, `admin_intervention_form.php`, `admin_audits_stats.php`, `admin_audits_stats_scripts.php` · `Views/audits.php`, `lieux.php`, `lieu.php`, `lieu_rapport.php` · `Views/assets/js/audit.js`, `lieux.js`, `rapport.js` |
+| 2 · Aziz Kouki | `module-2-rdv` | `Controllers/ProfessionnelController.php`, `RendezVousController.php`, `EspaceProController.php`, `VerificationController.php`, `FicheMedicaleController.php` · `Models/Professionnel.php`, `RendezVous.php`, `Tache.php`, `FicheMedicale.php`, `Consultation.php` · `Views/admin_professionnels.php`, `admin_professionnel_form.php`, `admin_rendezvous.php`, `admin_rendezvous_form.php`, `admin_verifications.php` · `Views/professionnels.php`, `rendezvous.php`, `fiche.php`, `patients.php`, `dossier.php`, `consultation_form.php`, `Views/pro_*.php`, `Views/includes/pro_*.php` · `Views/assets/js/carte.js`, `recherche-pros.js`, `espace-pro.js` |
+| 3 · Rayen Marzougi | `module-3-programmes` | `Controllers/ProgrammeController.php`, `SeanceController.php` · `Models/Programme.php`, `Seance.php` · `Views/admin_programmes.php`, `admin_programme_form.php`, `admin_seances.php`, `admin_seance_form.php` · `Views/programmes.php`, `programme.php` |
+| 4 · Houssem Hafsi | `module-4-communaute` | `Controllers/PublicationController.php`, `CommentaireController.php`, `CommunauteController.php` · `Models/Publication.php`, `Commentaire.php` · `Views/admin_publications.php`, `admin_publication_form.php`, `admin_commentaires.php`, `admin_commentaire_form.php` · `Views/communaute.php` |
+| 5 · Karim Bousetta | `module-5-boutique` | `Controllers/ProduitController.php`, `CommandeController.php`, `BoutiqueController.php` · `Models/Produit.php`, `Commande.php` · `Views/admin_produits.php`, `admin_produit_form.php`, `admin_commandes.php` · `Views/boutique.php`, `panier.php` |
+| Commun | voir le tableau ci-dessus | `index.php` (routes), `Views/*/includes/*`, `config.php`, `database/sanad.sql`, `README.md` : **un seul membre à la fois**, en prévenant le groupe |
 
 ## 2. Le cycle de travail (à répéter)
 
@@ -50,7 +53,7 @@ git checkout -b commun-auth
 
 # c) Travailler, puis enregistrer par petites étapes
 git status                       # voir les fichiers modifiés
-git add frontoffice/Controllers/AuthController.php backoffice/Controllers/AuthController.php
+git add Controllers/AuthController.php
 git commit -m "Auth : connexion avec password_verify et session_regenerate_id"
 
 # d) Envoyer la branche sur GitHub
@@ -95,7 +98,7 @@ git commit -m "Fusion de main dans commun-auth"
 git push
 ```
 
-Conseil : pour éviter les conflits, ne modifiez pas le même fichier en même temps. Les fichiers partagés (`index.php`, `Views/includes/sidebar.php`, `sanad.sql`) : prévenez le groupe avant de les toucher.
+Conseil : pour éviter les conflits, ne modifiez pas le même fichier en même temps. Les fichiers partagés (`index.php`, `Views/includes/admin_sidebar.php`, `sanad.sql`) : prévenez le groupe avant de les toucher.
 
 ## 5. Validation sur une seule machine
 
@@ -111,8 +114,12 @@ Le jour de la validation, tout doit tourner sur **un seul PC** :
 3. Dans phpMyAdmin, importez `database/sanad.sql` (la base est recréée avec les comptes de démonstration).
 4. Testez dans cet ordre :
    - inscription d’un nouveau membre → connexion → mon compte → mon passeport ;
-   - un membre qui ouvre `?page=audits` ou le Back Office reçoit **403** ;
-   - connexion `admin@sanad.tn` / `Admin@1234` → Back Office → ajouter, modifier, bloquer, supprimer un utilisateur ;
+   - un membre qui ouvre `?page=audits`, `?page=pro/tableau` ou `?page=admin/dashboard` reçoit **403** ;
+   - inscription d’un **professionnel** avec la photo de sa carte → connexion admin → Vérifications → valider ; il apparaît sur la carte ;
+   - connexion `leila@exemple.tn` → espace pro → accepter / refuser une demande, ajouter une tâche ;
+   - page Sécurité → activer Face ID / empreinte → se déconnecter → se reconnecter avec Face ID (adresse `localhost`) ;
+   - 5 mauvais mots de passe → blocage de 15 minutes ;
+   - connexion `admin@sanad.tn` / `Admin@1234` → administration → ajouter, modifier, bloquer, supprimer un utilisateur ;
    - le membre bloqué est déconnecté tout de suite ;
    - envoyer un formulaire vide : messages d’erreur JavaScript, puis (JavaScript désactivé) messages PHP.
 5. Sur GitHub, ouvrez *Insights > Contributors* : chaque membre doit apparaître avec ses commits.

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<!-- Maquette statique (HTML) de la page Views/inscription.php.
+     La version dynamique (base de données, sessions) est servie par index.php?page=inscription -->
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Inscription · Sanad</title>
+  <meta name="description" content="Sanad : la santé accessible, vérifiée par ceux qui la vivent.">
+  <meta name="theme-color" content="#0d9488">
+  <!-- Jeton CSRF lu par les scripts qui envoient des requêtes (passkeys, recherche) -->
+
+  <!-- Thème clair / sombre appliqué avant l'affichage (évite un flash blanc) -->
+  <script src="Views/assets/js/theme.js"></script>
+
+  <link href="Views/assets/img/sanad-icon.svg" rel="icon" type="image/svg+xml">
+
+  <!-- Police -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bibliothèques -->
+  <link href="Views/assets/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="Views/assets/lib/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="Views/assets/lib/fontawesome-free/css/all.min.css" rel="stylesheet">
+  <!-- Leaflet : carte OpenStreetMap -->
+  <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" crossorigin="">
+
+  <!-- Design Sanad -->
+  <link href="Views/assets/css/main.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- Écran de chargement (retiré par main.js) -->
+<div id="preloader" aria-hidden="true"><div class="sn-loader"><span></span><span></span><span></span></div></div>
+<a class="visually-hidden-focusable sn-skip" href="#contenu">Aller au contenu</a>
+
+<header id="header" class="sn-header">
+  <div class="container">
+    <nav class="sn-nav" aria-label="Navigation principale">
+      <a href="accueil.html" class="sn-logo">
+        <img src="Views/assets/img/sanad-icon.svg" alt="">
+        <span>Sanad</span>
+      </a>
+
+      <ul class="sn-menu" id="navmenu">
+        <li><a href="accueil.html" class="">Accueil</a></li>
+        <li><a href="professionnels.html" class="">Professionnels</a></li>
+        <li><a href="lieux.html" class="">Lieux</a></li>
+        <li><a href="programmes.html" class="">Programmes</a></li>
+        <li><a href="communaute.html" class="">Communauté</a></li>
+        <li><a href="boutique.html" class="">Boutique</a></li>
+                      </ul>
+
+      <div class="sn-actions">
+        <button type="button" class="sn-icon-btn" id="themeToggle" aria-label="Basculer le thème clair / sombre" title="Thème clair / sombre">
+          <i class="bi bi-moon-stars"></i>
+        </button>
+                  <a class="sn-btn sn-btn-ghost d-none d-sm-inline-flex" href="connexion.html">Connexion</a>
+          <a class="sn-btn sn-btn-primary" href="inscription.html">S’inscrire</a>
+                <button type="button" class="sn-icon-btn sn-burger d-xl-none mobile-nav-toggle" aria-label="Ouvrir ou fermer le menu" aria-controls="navmenu" aria-expanded="false">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+  <main class="main" id="contenu">
+    <div class="page-title">
+      <div class="heading">
+        <div class="container text-center">
+          <h1>Créer mon compte</h1>
+          <p class="mb-0">Gratuit, en moins d’une minute. Professionnel de santé ? Votre espace pro vous attend.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="section pt-2">
+      <div class="container" style="max-width: 820px">
+        <div class="sanad-card p-4 p-md-5">
+                    
+          <a href="#" class="sn-btn sn-btn-google">
+              <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+              S’inscrire avec Google <small class="fw-normal text-body-secondary">(à configurer)</small>            </a>
+            <div class="sn-separateur">ou avec votre e-mail</div>
+
+          <form action="inscription.html" method="post" enctype="multipart/form-data" data-validate novalidate id="formInscription">
+            <input type="hidden" name="csrf_token" value="">
+
+            <!-- 1. Type de compte -->
+            <fieldset>
+              <legend class="form-label mb-2">Je crée un compte… *</legend>
+              <div class="sn-choix">
+                                  <div>
+                    <input type="radio" name="role" id="role-membre" value="membre" checked>
+                    <label for="role-membre"><i class="bi bi-person-heart"></i><strong>Membre</strong><small>Je cherche des soins accessibles</small></label>
+                  </div>
+                                  <div>
+                    <input type="radio" name="role" id="role-aidant" value="aidant">
+                    <label for="role-aidant"><i class="bi bi-people"></i><strong>Aidant</strong><small>J’accompagne un proche</small></label>
+                  </div>
+                                  <div>
+                    <input type="radio" name="role" id="role-professionnel" value="professionnel">
+                    <label for="role-professionnel"><i class="bi bi-hospital"></i><strong>Professionnel</strong><small>Je reçois des patients</small></label>
+                  </div>
+                              </div>
+              <div class="sanad-erreur" data-error-for="role"></div>            </fieldset>
+
+            <!-- 2. Identité et connexion -->
+            <h2 class="h5 mt-4">Mes informations</h2>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label" for="prenom">Prénom *</label>
+                <input type="text" class="form-control" id="prenom" name="prenom" value="" autocomplete="given-name" data-label="Le prénom" data-required data-rule="nom">
+                <div class="sanad-erreur" data-error-for="prenom"></div>              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="nom">Nom *</label>
+                <input type="text" class="form-control" id="nom" name="nom" value="" autocomplete="family-name" data-label="Le nom" data-required data-rule="nom">
+                <div class="sanad-erreur" data-error-for="nom"></div>              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="email">E-mail *</label>
+                <input type="email" class="form-control" id="email" name="email" value="" autocomplete="email" data-label="L’e-mail" data-required data-rule="email">
+                <div class="sanad-erreur" data-error-for="email"></div>              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="ville">Ville<span class="sn-si-pro"> *</span></label>
+                <input type="text" class="form-control" id="ville" name="ville" value="" autocomplete="address-level2" data-label="La ville" data-rule="nom">
+                <div class="sanad-erreur" data-error-for="ville"></div>              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="motDePasse">Mot de passe *</label>
+                <input type="password" class="form-control" id="motDePasse" name="motDePasse" autocomplete="new-password" data-label="Le mot de passe" data-required data-rule="motdepasse" aria-describedby="aideMdp">
+                <div class="sanad-erreur" data-error-for="motDePasse"></div>                <small id="aideMdp" class="text-body-secondary">8 caractères minimum, avec au moins une lettre et un chiffre.</small>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="confirmation">Confirmer le mot de passe *</label>
+                <input type="password" class="form-control" id="confirmation" name="confirmation" autocomplete="new-password" data-label="La confirmation" data-required data-match="motDePasse" data-match-msg="Les deux mots de passe ne sont pas identiques.">
+                <div class="sanad-erreur" data-error-for="confirmation"></div>              </div>
+            </div>
+
+            <!-- 3. Professionnel : cabinet et carte professionnelle -->
+            <div class="sn-bloc-pro" id="blocPro">
+              <h2 class="h5 mt-4">Mon activité <span class="sn-pill ms-1"><i class="bi bi-shield-check"></i> vérifiée par Sanad</span></h2>
+              <p class="text-body-secondary small">Votre profil n’apparaîtra aux patients qu’après la vérification de votre carte professionnelle par notre équipe.</p>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="specialite">Spécialité *</label>
+                  <select class="form-select" id="specialite" name="specialite" data-label="La spécialité" data-required>
+                    <option value="">Choisir…</option>
+                    <option>Cardiologie</option><option>Dermatologie</option><option>Médecine générale</option><option>Ophtalmologie</option><option>Kinésithérapie</option><option>Psychologie</option><option>Pédiatrie</option><option>Dentisterie</option>                  </select>
+                  <div class="sanad-erreur" data-error-for="specialite"></div>                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="numeroOrdre">N° d’inscription à l’Ordre *</label>
+                  <input type="text" class="form-control" id="numeroOrdre" name="numeroOrdre" value="" placeholder="CNOM-12345" data-label="Le numéro d’Ordre" data-required data-rule="ordre">
+                  <div class="sanad-erreur" data-error-for="numeroOrdre"></div>                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="telephone">Téléphone du cabinet *</label>
+                  <input type="tel" class="form-control" id="telephone" name="telephone" value="" autocomplete="tel" placeholder="+216 71 000 000" data-label="Le téléphone" data-required data-rule="telephone">
+                  <div class="sanad-erreur" data-error-for="telephone"></div>                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="adresse">Adresse du cabinet *</label>
+                  <input type="text" class="form-control" id="adresse" name="adresse" value="" autocomplete="street-address" placeholder="12 rue de Marseille" data-label="L’adresse" data-required data-minlength="5" data-maxlength="200">
+                  <div class="sanad-erreur" data-error-for="adresse"></div>                </div>
+                <div class="col-12">
+                  <span class="form-label d-block">Emplacement du cabinet * <small class="text-body-secondary fw-normal">— cliquez sur la carte ou utilisez « Ma position »</small></span>
+                  <div class="sn-carte petite" id="carteChoix" data-lat="" data-lng="">
+                    <div class="sn-carte-vide">Chargement de la carte…</div>
+                  </div>
+                  <div class="row g-2 mt-1 align-items-start">
+                    <div class="col-6 col-md-4">
+                      <label class="visually-hidden" for="latitude">Latitude</label>
+                      <input type="text" inputmode="decimal" class="form-control form-control-sm" id="latitude" name="latitude" value="" placeholder="Latitude" data-label="La position du cabinet" data-required data-rule="decimal">
+                      <div class="sanad-erreur" data-error-for="latitude"></div>                    </div>
+                    <div class="col-6 col-md-4">
+                      <label class="visually-hidden" for="longitude">Longitude</label>
+                      <input type="text" inputmode="decimal" class="form-control form-control-sm" id="longitude" name="longitude" value="" placeholder="Longitude" data-label="La position du cabinet" data-required data-rule="decimal">
+                      <div class="sanad-erreur" data-error-for="longitude"></div>                    </div>
+                    <div class="col-md-4"><button type="button" class="sn-btn sn-btn-light sn-btn-sm w-100" id="maPosition"><i class="bi bi-crosshair"></i> Ma position</button></div>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="description">Présentation <small class="text-body-secondary fw-normal">(facultatif)</small></label>
+                  <textarea class="form-control" id="description" name="description" rows="2" placeholder="Ex. : consultations adaptées aux personnes à mobilité réduite" data-label="La présentation" data-maxlength="500"></textarea>
+                  <div class="sanad-erreur" data-error-for="description"></div>                </div>
+                <div class="col-12">
+                  <span class="form-label d-block">Photo de ma carte professionnelle *</span>
+                  <div class="sn-photo">
+                    <i class="bi bi-person-vcard fs-1 text-body-secondary" aria-hidden="true"></i>
+                    <p class="small text-body-secondary mb-3">Recto lisible, JPEG / PNG / WebP, 4 Mo maximum. Sur téléphone, l’appareil photo s’ouvre directement.</p>
+                    <div class="d-flex flex-wrap gap-2 justify-content-center">
+                      <label class="sn-btn sn-btn-primary sn-btn-sm mb-0" for="carte"><i class="bi bi-upload"></i> Choisir / photographier</label>
+                      <button type="button" class="sn-btn sn-btn-light sn-btn-sm" id="ouvrirCamera"><i class="bi bi-camera"></i> Utiliser la webcam</button>
+                    </div>
+                    <input type="file" class="visually-hidden" id="carte" name="carte" accept="image/jpeg,image/png,image/webp" capture="environment" data-label="La photo de la carte" data-required data-rule="image">
+                    <div class="sn-camera mt-3" id="zoneCamera" hidden>
+                      <video id="videoCamera" autoplay playsinline muted></video>
+                      <div class="d-flex gap-2 justify-content-center mt-2">
+                        <button type="button" class="sn-btn sn-btn-primary sn-btn-sm" id="prendrePhoto"><i class="bi bi-camera-fill"></i> Prendre la photo</button>
+                        <button type="button" class="sn-btn sn-btn-light sn-btn-sm" id="fermerCamera">Annuler</button>
+                      </div>
+                    </div>
+                    <img id="apercuCarte" alt="Aperçu de la carte professionnelle" hidden>
+                  </div>
+                  <div class="sanad-erreur" data-error-for="carte"></div>                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 d-grid"><button type="submit">Créer mon compte</button></div>
+            <p class="text-center mt-3 mb-0">Déjà inscrit(e) ? <a href="connexion.html">Se connecter</a></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<footer id="footer" class="sn-footer">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-4">
+        <a href="accueil.html" class="sn-logo mb-3"><img src="Views/assets/img/sanad-icon.svg" alt=""><span>Sanad</span></a>
+        <p class="text-body-secondary">La santé accessible, vérifiée par ceux qui la vivent. « Sanad » veut dire « soutien » en arabe.</p>
+        <div class="d-flex gap-2">
+          <span class="sn-pill"><i class="bi bi-universal-access"></i> WCAG AA</span>
+          <span class="sn-pill"><i class="bi bi-shield-check"></i> Données protégées</span>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h4>Sanad</h4>
+        <ul>
+          <li><a href="accueil.html">Accueil</a></li>
+          <li><a href="#">Mon passeport</a></li>
+          <li><a href="#">Devenir ambassadeur</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="professionnels.html">Professionnels</a></li>
+          <li><a href="programmes.html">Programmes</a></li>
+          <li><a href="boutique.html">Boutique solidaire</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h4>Vous êtes professionnel de santé ?</h4>
+        <p class="text-body-secondary">Recevez des patients préparés grâce à leur passeport d’accessibilité et gérez vos rendez-vous en ligne.</p>
+        <a class="sn-btn sn-btn-outline" href="inscription.html">Créer mon espace pro <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="sn-footer-bas">
+      <span>© 2026 Sanad · Esprit School of Engineering · Projet Technologies Web 2A</span>
+      <span>Contact : contact@sanad.tn</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Bouton « haut de page » -->
+<a href="#" id="scroll-top" class="scroll-top" aria-label="Haut de page"><i class="bi bi-arrow-up-short"></i></a>
+
+<!-- Bibliothèques -->
+<script src="Views/assets/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Leaflet (carte) + nos fonctions de carte --><!-- Animations, menu, thème, recherche dynamique -->
+<script src="Views/assets/js/main.js"></script>
+<!-- Contrôle des saisies côté client (doublé par la validation PHP) -->
+<script src="Views/assets/js/validation.js"></script>
+
+</body>
+
+</html>

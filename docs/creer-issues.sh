@@ -47,6 +47,26 @@ gh issue create --repo "$REPO" --title "Module 4 · Publications et commentaires
 gh issue create --repo "$REPO" --title "Module 5 · Panier, commandes en dinars ou en points, suivi des commandes (FO + BO)" --body "Responsable : Karim Bousetta" --label module-5 --label done
 gh issue create --repo "$REPO" --title "Validation PHP + JavaScript de tous les formulaires" --body "Responsable : Toute l’équipe" --label general --label done
 gh issue create --repo "$REPO" --title "Tableau de bord du Back Office branché sur la base" --body "Responsable : Toute l’équipe" --label general --label done
-gh issue create --repo "$REPO" --title "Ajout des fichiers du template Medilab (assets/vendor)" --body "Responsable : Toute l’équipe" --label general --label in-progress
 gh issue create --repo "$REPO" --title "Fonctionnalités IA : orientation et recommandations" --body "Responsable : Toute l’équipe" --label general
+gh issue create --repo "$REPO" --title "v2 · Structure MVC unique (site + administration dans un seul index.php)" --body "Responsable : Toute l’équipe" --label general --label in-progress
+gh issue create --repo "$REPO" --title "v2 · Nouveau design du site (clair / sombre, animations)" --body "Responsable : Toute l’équipe" --label general --label in-progress
+gh issue create --repo "$REPO" --title "v2 · Sécurité des sessions : empreinte, régénération, durée max, anti force brute" --body "Responsable : Rayen Poletti" --label module-commun --label in-progress
+gh issue create --repo "$REPO" --title "v2 · Inscription membre / aidant / professionnel avec photo de la carte professionnelle" --body "Responsable : Aziz Kouki" --label module-commun --label in-progress
+gh issue create --repo "$REPO" --title "v2 · Connexion avec Google (OAuth 2.0)" --body "Responsable : Karim Bousetta" --label module-commun --label in-progress
+gh issue create --repo "$REPO" --title "v2 · Face ID / empreinte (passkeys WebAuthn) + page Sécurité" --body "Responsable : Karim Bousetta" --label module-commun --label in-progress
+gh issue create --repo "$REPO" --title "v2 · Recherche instantanée dans les listes de l’administration" --body "Responsable : Houssem Hafsi" --label module-commun --label in-progress
+gh issue create --repo "$REPO" --title "v2 · Recherche dynamique + carte des cabinets (Leaflet / OpenStreetMap)" --body "Responsable : Aziz Kouki" --label module-2 --label in-progress
+gh issue create --repo "$REPO" --title "v2 · Espace professionnel : tableau de bord, rendez-vous à accepter, agenda, tâches, cabinet" --body "Responsable : Aziz Kouki" --label module-2 --label in-progress
+gh issue create --repo "$REPO" --title "v2 · Vérification des professionnels par l’administrateur" --body "Responsable : Aziz Kouki" --label module-2 --label in-progress
+gh issue create --repo "$REPO" --title "Module 1 · Grille d’audit de 18 critères, mesures et photo" --body "Responsable : Rayen Poletti" --label module-1 --label in-progress
+gh issue create --repo "$REPO" --title "Module 1 · CRUD Intervention (plan de travaux)" --body "Responsable : Rayen Poletti" --label module-1 --label in-progress
+gh issue create --repo "$REPO" --title "Module 1 · Statistiques d’accessibilité (graphiques)" --body "Responsable : Rayen Poletti" --label module-1 --label in-progress
+gh issue create --repo "$REPO" --title "Module 1 · Carte des lieux et filtre par score" --body "Responsable : Rayen Poletti" --label module-1 --label in-progress
+gh issue create --repo "$REPO" --title "Module 1 · Rapport d’accessibilité imprimable (PDF)" --body "Responsable : Rayen Poletti" --label module-1 --label in-progress
+gh issue create --repo "$REPO" --title "Module 1 · Badges des ambassadeurs" --body "Responsable : Rayen Poletti" --label module-1 --label in-progress
+gh issue create --repo "$REPO" --title "Module 1 · Comparaison de deux audits d’un lieu" --body "Responsable : Rayen Poletti" --label module-1 --label in-progress
+gh issue create --repo "$REPO" --title "Module 1 · Règles : propre cabinet, urgences oubliées, audit de plus d’un an" --body "Responsable : Rayen Poletti" --label module-1 --label in-progress
+gh issue create --repo "$REPO" --title "Module 1 · Tri et pagination des audits (administration)" --body "Responsable : Rayen Poletti" --label module-1 --label in-progress
+gh issue create --repo "$REPO" --title "Module 1 · Travaux créés automatiquement à la validation d’un audit" --body "Responsable : Rayen Poletti" --label module-1 --label in-progress
+gh issue create --repo "$REPO" --title "Module 1 · Contre-audit après travaux et pages publiques Lieux / fiche lieu" --body "Responsable : Rayen Poletti" --label module-1 --label in-progress
 echo "Issues créées. Ajoutez-les au tableau Projects et fermez celles qui sont terminées."
