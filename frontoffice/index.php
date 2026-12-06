@@ -23,7 +23,7 @@ require_once __DIR__ . '/Controllers/Controller.php';
 // Le Front Office n'exécute que des scripts locaux : pas de script en ligne, pas de CDN.
 demarrerApplication(
     "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-    . "font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; form-action 'self'; frame-ancestors 'none'"
+    . "font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; form-action 'self'; frame-ancestors 'none'"
 );
 
 require_once __DIR__ . '/Views/includes/helpers.php';
@@ -38,6 +38,11 @@ $routes = [
     'programme-quitter'   => ['ProgrammeController', 'quitter'],
     'communaute'           => ['CommunauteController', 'index'],
     'communaute-publier'   => ['CommunauteController', 'publier'],
+    'communaute-modifier' => ['CommunauteController', 'modifier'],
+    'media-publication' => ['CommunauteController', 'media'],
+    'communaute-reagir' => ['CommunauteController', 'reagir'],
+    'communaute-resoudre' => ['CommunauteController', 'resoudre'],
+    'communaute-modifier-commentaire' => ['CommunauteController', 'modifierCommentaire'],
     'communaute-commenter' => ['CommunauteController', 'commenter'],
     'communaute-signaler'  => ['CommunauteController', 'signaler'],
     'communaute-supprimer' => ['CommunauteController', 'supprimer'],
@@ -82,6 +87,10 @@ $acces = [
     'programme-avancer'   => 'connecte',
     'programme-quitter'   => 'connecte',
     'communaute-publier'   => 'connecte',
+    'communaute-modifier' => 'connecte',
+    'communaute-reagir' => 'connecte',
+    'communaute-resoudre' => 'connecte',
+    'communaute-modifier-commentaire' => 'connecte',
     'communaute-commenter' => 'connecte',
     'communaute-signaler'  => 'connecte',
     'communaute-supprimer' => 'connecte',

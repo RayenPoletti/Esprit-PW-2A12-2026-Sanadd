@@ -2,19 +2,65 @@
 
 /**
  * Entité Publication — Module 4 · Houssem Hafsi
- * Modèle « pur » (workshop sécurité) : attributs privés, getters/setters, aucune requête SQL.
- * Les requêtes préparées sont écrites dans les contrôleurs. Même fichier dans frontoffice/ et backoffice/.
- * Table SQL : publication (voir database/sanad.sql)
+ * Table SQL : publication (voir database/communaute.sql)
  */
 class Publication
 {
     public const STATUTS = ['publie' => 'Publié', 'signale' => 'Signalé', 'masque' => 'Masqué'];
+
+    public const CATEGORIES = [
+        'accessibilite' => 'Accessibilité',
+        'sorties' => 'Sorties',
+        'entraide' => 'Entraide',
+        'consultations' => 'Consultations et spécialistes',
+        'examens' => 'Examens et analyses',
+        'prevention' => 'Prévention et dépistage',
+        'reeducation' => 'Rééducation et suivi des soins',
+        'acces_soins' => 'Accès aux soins et démarches',
+        'soutien' => 'Témoignages et soutien',
+        'autre' => 'Autre',
+    ];
+
+    private string $titre = '';
+    private string $categorie = 'autre';
+
+    public function getTitre(): string
+    {
+        return $this->titre;
+    }
+
+    public function getCategorie(): string
+    {
+        return $this->categorie;
+    }
+
+    public function getLibelleCategorie(): string
+    {
+        return self::CATEGORIES[$this->categorie] ?? self::CATEGORIES['autre'];
+    }
 
     private ?int $id = null;
     private ?string $contenu = null;
     private ?string $datePublication = null;
     private ?string $statut = null;
     private ?int $utilisateurId = null;
+
+    /** Sérialise la clôture et l'envoi de commentaires pour une même publication. */
+    public static function modifierDiscussion(PDO $db, int $publicationId, callable $action): bool
+    {
+        $db->beginTransaction();
+        try {
+            $verrou = $db->prepare("SELECT id FROM publication WHERE id = ? AND statut <> 'masque' FOR UPDATE");
+            $verrou->execute([$publicationId]);
+            $modifiee = $verrou->fetchColumn() && $action();
+            $db->commit();
+            return $modifiee;
+        } finally {
+            if ($db->inTransaction()) {
+                $db->rollBack();
+            }
+        }
+    }
 
     /** Crée l'objet à partir d'une ligne de la base (tableau associatif). */
     public static function fromArray(array $row): self
