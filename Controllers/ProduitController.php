@@ -3,6 +3,7 @@
 /**
  * Module 5 · responsable : Karim Bousetta · jointure Produit ↔ Commande.
  * CRUD des produits de la boutique solidaire : liste (avec recherche), ajout, modification, suppression.
+ * Photo du produit (JPG, PNG ou WEBP, 5 Mo maximum) : type vérifié avec finfo, nom aléatoire, dossier uploads/produits/.
  * Requêtes préparées PDO, jeton CSRF sur chaque formulaire, validation PHP avec Validator.
  */
 class ProduitController extends Controller
@@ -80,8 +81,9 @@ class ProduitController extends Controller
                 $old[$champ] = trim((string) ($_POST[$champ] ?? ''));
             }
             $erreurs = $this->valider($_POST);
+            $photo = $this->verifierPhoto($erreurs);
             if (empty($erreurs)) {
-                $this->enregistrer($_POST, $produit);
+                $this->enregistrer($_POST, $produit, $photo);
                 AuthController::flash('success', $estModification ? 'Produit modifié.' : 'Produit ajouté à la boutique.');
                 $this->redirect('index.php?page=admin/produits');
             }
@@ -117,7 +119,55 @@ class ProduitController extends Controller
         return $v->erreurs();
     }
 
-    private function enregistrer(array $post, ?Produit $produit): void
+    /** Contrôle la photo envoyée (facultative) ; ajoute l'erreur au tableau. Retourne le fichier valide ou null. */
+    private function verifierPhoto(array &$erreurs): ?array
+    {
+        $f = $_FILES['photo'] ?? null;
+        if (!$f || ($f['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
+            return null;
+        }
+        if ($f['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($f['tmp_name'])) {
+            $erreurs['photo'] = 'Échec de l’envoi de la photo. Réessayez.';
+            return null;
+        }
+        if ($f['size'] > Produit::TAILLE_MAX_PHOTO) {
+            $erreurs['photo'] = 'Photo trop volumineuse (5 Mo maximum).';
+            return null;
+        }
+        $mime = (new finfo(FILEINFO_MIME_TYPE))->file($f['tmp_name']);
+        if (!isset(Produit::FORMATS_PHOTO[$mime]) || !@getimagesize($f['tmp_name'])) {
+            $erreurs['photo'] = 'Formats acceptés : JPG, PNG ou WEBP.';
+            return null;
+        }
+        return ['tmp' => $f['tmp_name'], 'ext' => Produit::FORMATS_PHOTO[$mime]];
+    }
+
+    private static function dossierPhotos(): string
+    {
+        return dirname(__DIR__) . '/uploads/produits/';
+    }
+
+    /** Enregistre la photo sous un nom aléatoire (jamais le nom choisi par l'utilisateur). */
+    private function enregistrerPhoto(array $photo): string
+    {
+        if (!is_dir(self::dossierPhotos())) {
+            mkdir(self::dossierPhotos(), 0775, true);
+        }
+        $nom = bin2hex(random_bytes(16)) . '.' . $photo['ext'];
+        if (!move_uploaded_file($photo['tmp'], self::dossierPhotos() . $nom)) {
+            throw new RuntimeException('Impossible d’enregistrer la photo.');
+        }
+        return $nom;
+    }
+
+    public static function supprimerPhoto(?string $nom): void
+    {
+        if ($nom && preg_match('/^[a-f0-9]{32}\.(jpg|png|webp)$/', $nom) && is_file(self::dossierPhotos() . $nom)) {
+            unlink(self::dossierPhotos() . $nom);
+        }
+    }
+
+    private function enregistrer(array $post, ?Produit $produit, ?array $photo = null): void
     {
         $v = new Validator($post);
         // Objet Produit rempli avec les setters, puis enregistré
@@ -129,21 +179,32 @@ class ProduitController extends Controller
           ->setPoidsKg($v->nombre('poidsKg'))
           ->setDescription($v->valeur('description'));
 
+        // Photo : nouvelle photo (l'ancienne est effacée) ou case « retirer la photo »
+        $ancienne = $produit ? (string) $produit->getImage() : '';
+        if ($photo) {
+            $p->setImage($this->enregistrerPhoto($photo));
+        } elseif (!empty($post['retirerPhoto'])) {
+            $p->setImage('');
+        }
+        if ($ancienne !== '' && $ancienne !== $p->getImage()) {
+            self::supprimerPhoto($ancienne);
+        }
+
         $donnees = [
             'nom' => $p->getNom(), 'description' => $p->getDescription(), 'etat' => $p->getEtat(),
-            'prix' => $p->getPrix(), 'stock' => $p->getStock(), 'poidsKg' => $p->getPoidsKg(),
+            'prix' => $p->getPrix(), 'stock' => $p->getStock(), 'poidsKg' => $p->getPoidsKg(), 'image' => (string) $p->getImage(),
         ];
         if ($produit === null) {
             $this->db->prepare(
-                'INSERT INTO produit (nom, description, etat, prix, stock, poidsKg)
-                 VALUES (:nom, :description, :etat, :prix, :stock, :poidsKg)'
+                'INSERT INTO produit (nom, description, etat, prix, stock, poidsKg, image)
+                 VALUES (:nom, :description, :etat, :prix, :stock, :poidsKg, :image)'
             )->execute($donnees);
             return;
         }
         $donnees['id'] = $p->getId();
         $this->db->prepare(
             'UPDATE produit SET nom = :nom, description = :description, etat = :etat,
-                    prix = :prix, stock = :stock, poidsKg = :poidsKg WHERE id = :id'
+                    prix = :prix, stock = :stock, poidsKg = :poidsKg, image = :image WHERE id = :id'
         )->execute($donnees);
     }
 
@@ -157,8 +218,14 @@ class ProduitController extends Controller
             $this->redirect('index.php?page=admin/produits');
         }
         try {
+            $image = $this->db->prepare('SELECT image FROM produit WHERE id = :id');
+            $image->execute(['id' => (int) ($_POST['id'] ?? 0)]);
+            $image = (string) $image->fetchColumn();
             $stmt = $this->db->prepare('DELETE FROM produit WHERE id = :id');
             $stmt->execute(['id' => (int) ($_POST['id'] ?? 0)]);
+            if ($stmt->rowCount()) {
+                self::supprimerPhoto($image);
+            }
             AuthController::flash($stmt->rowCount() ? 'success' : 'danger', $stmt->rowCount() ? 'Produit supprimé.' : 'Produit introuvable.');
         } catch (PDOException $ex) {
             // Clé étrangère RESTRICT : le produit figure dans une commande (LigneCommande)

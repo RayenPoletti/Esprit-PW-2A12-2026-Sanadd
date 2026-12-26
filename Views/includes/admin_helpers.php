@@ -276,3 +276,11 @@ function dateFr(?string $date, bool $avecHeure = false): string
     }
     return date($avecHeure ? 'd/m/Y H:i' : 'd/m/Y', strtotime($date));
 }
+
+/** Jeton CSRF caché pour un formulaire (utilisé par les formulaires de modération du module 4). */
+if (!function_exists('champCsrf')) {
+    function champCsrf(string $csrf): string
+    {
+        return '<input type="hidden" name="csrf_token" value="' . e($csrf) . '">';
+    }
+}

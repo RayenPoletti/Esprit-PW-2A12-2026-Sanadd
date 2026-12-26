@@ -206,10 +206,17 @@ CREATE TABLE seance (
 -- Publication · Module 4 · Houssem Hafsi
 CREATE TABLE publication (
   id INT AUTO_INCREMENT PRIMARY KEY,
+  titre VARCHAR(120) NOT NULL DEFAULT '',
+  categorie VARCHAR(20) NOT NULL DEFAULT 'autre',
   contenu TEXT NOT NULL,
   datePublication DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   statut ENUM('publie','signale','masque') NOT NULL DEFAULT 'publie',
   utilisateurId INT NOT NULL,
+  typeMedia ENUM('photo','vocal') NULL,          -- publication texte si NULL
+  mime VARCHAR(32) NULL,
+  donnees MEDIUMBLOB NULL,                        -- photo ou message vocal (2 Mo maximum)
+  reactions JSON NULL,                            -- {"idUtilisateur": "adore" | "pas_daccord"}
+  solutionCommentaireId INT NULL,                 -- commentaire retenu comme réponse par l'auteur
   CONSTRAINT fk_publication_utilisateur FOREIGN KEY (utilisateurId) REFERENCES utilisateur(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
@@ -221,6 +228,8 @@ CREATE TABLE commentaire (
   statut ENUM('publie','signale','masque') NOT NULL DEFAULT 'publie',
   publicationId INT NOT NULL,
   utilisateurId INT NOT NULL,
+  parentId INT NULL,                              -- réponse à un autre commentaire
+  CONSTRAINT fk_commentaire_parent FOREIGN KEY (parentId) REFERENCES commentaire(id) ON DELETE CASCADE,
   CONSTRAINT fk_commentaire_publication FOREIGN KEY (publicationId) REFERENCES publication(id) ON DELETE CASCADE,
   CONSTRAINT fk_commentaire_utilisateur FOREIGN KEY (utilisateurId) REFERENCES utilisateur(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB;
@@ -233,7 +242,8 @@ CREATE TABLE produit (
   etat ENUM('Reconditionné','Don') NOT NULL DEFAULT 'Reconditionné',
   prix DECIMAL(10,2) NOT NULL DEFAULT 0,
   stock INT NOT NULL DEFAULT 0,
-  poidsKg DECIMAL(10,2) NULL
+  poidsKg DECIMAL(10,2) NULL,
+  image VARCHAR(100) NOT NULL DEFAULT ''          -- photo du produit (dossier uploads/produits/)
 ) ENGINE=InnoDB;
 
 -- Commande · Module 5 · Karim Bousetta
@@ -326,13 +336,14 @@ INSERT INTO passeport (utilisateurId, fauteuilRoulant, mobiliteReduite, malvoyan
 (3, 0, 1, 0, 0, 0, 'Je ne peux pas monter plus de 3 marches.', 1);
 
 -- Produits de la boutique solidaire (module 5)
-INSERT INTO produit (nom, description, etat, prix, stock, poidsKg) VALUES
-('Fauteuil roulant pliant', 'Fauteuil manuel révisé, largeur d’assise 45 cm, freins neufs. Retrait à Tunis.', 'Reconditionné', 350, 4, 18),
-('Déambulateur 4 roues', 'Déambulateur avec siège et panier, hauteur réglable.', 'Reconditionné', 120, 6, 8),
-('Siège de douche pliant', 'Siège mural rabattable, offert par un membre. Réservé aux membres.', 'Don', 0, 3, 4),
-('Loupe électronique', 'Écran 5 pouces, zoom x2 à x22, contrastes réglables. Idéale pour la malvoyance.', 'Reconditionné', 90, 5, 1),
-('Lit médicalisé', 'Lit électrique 3 fonctions avec barrières. Livraison à organiser avec le donateur.', 'Don', 0, 1, 65),
-('Coussin anti-escarres', 'Coussin à mémoire de forme, housse lavable neuve.', 'Reconditionné', 45, 10, 2);
+-- Photos de démonstration : uploads/produits/ (illustrations créées pour le projet)
+INSERT INTO produit (nom, description, etat, prix, stock, poidsKg, image) VALUES
+('Fauteuil roulant pliant', 'Fauteuil manuel révisé, largeur d’assise 45 cm, freins neufs. Retrait à Tunis.', 'Reconditionné', 350, 4, 18, '18f5e2fed2df6b711fe583439b09c1c0.png'),
+('Déambulateur 4 roues', 'Déambulateur avec siège et panier, hauteur réglable.', 'Reconditionné', 120, 6, 8, 'ee91926f6914c6793fa254dc4b30bf4a.png'),
+('Siège de douche pliant', 'Siège mural rabattable, offert par un membre. Réservé aux membres.', 'Don', 0, 3, 4, '56fd2a388d744e21519aac3d459269bc.png'),
+('Loupe électronique', 'Écran 5 pouces, zoom x2 à x22, contrastes réglables. Idéale pour la malvoyance.', 'Reconditionné', 90, 5, 1, '843807ce2ebb575196d8e77eed167e07.png'),
+('Lit médicalisé', 'Lit électrique 3 fonctions avec barrières. Livraison à organiser avec le donateur.', 'Don', 0, 1, 65, '42dfc5892ff4addad29201aa27e7959b.png'),
+('Coussin anti-escarres', 'Coussin à mémoire de forme, housse lavable neuve.', 'Reconditionné', 45, 10, 2, '9a6df28eb30bac81395d85d7e0ce89a2.png');
 
 -- Fiches médicales de démonstration (Leila Ben Salah, id 5, est le compte « professionnel »)
 INSERT INTO ficheMedicale (utilisateurId, groupeSanguin, allergies, maladiesChroniques, traitementsEnCours, partageAutorise) VALUES
@@ -416,14 +427,18 @@ INSERT INTO seance (programmeId, titre, ordre, dureeMin, urlVideo, urlAudio) VAL
 INSERT INTO inscription (utilisateurId, programmeId, dateInscription, progression) VALUES
 (2, 1, '2026-11-01', 2), (3, 2, '2026-11-05', 1);
 
-INSERT INTO publication (contenu, datePublication, statut, utilisateurId) VALUES
-('Quel kinésithérapeute accessible recommandez-vous à Sousse ? Je suis en fauteuil.', '2026-11-10 09:15:00', 'publie', 3),
-('Merci à l’équipe de la Clinique El Menzah : accueil en langue des signes parfait pour mon fils.', '2026-11-12 18:40:00', 'publie', 4),
-('Vends des médicaments pas chers, contactez-moi en privé.', '2026-11-14 22:05:00', 'signale', 6);
+INSERT INTO publication (titre, categorie, contenu, datePublication, statut, utilisateurId, reactions) VALUES
+('Kiné accessible à Sousse ?', 'reeducation', 'Quel kinésithérapeute accessible recommandez-vous à Sousse ? Je suis en fauteuil.', '2026-11-10 09:15:00', 'publie', 3, '{"2": "adore"}'),
+('Merci à la Clinique El Menzah', 'soutien', 'Merci à l’équipe de la Clinique El Menzah : accueil en langue des signes parfait pour mon fils.', '2026-11-12 18:40:00', 'publie', 4, '{"2": "adore", "3": "adore"}'),
+('Médicaments pas chers', 'autre', 'Vends des médicaments pas chers, contactez-moi en privé.', '2026-11-14 22:05:00', 'signale', 6, NULL);
 
 INSERT INTO commentaire (contenu, dateCommentaire, statut, publicationId, utilisateurId) VALUES
 ('Le Centre Jaziri a une rampe, mais la porte est étroite. Un audit est en cours.', '2026-11-10 11:00:00', 'publie', 1, 2),
-('Très contente de lire ça !', '2026-11-13 08:30:00', 'publie', 2, 2);
+('Très contente de lire ça !', '2026-11-13 08:30:00', 'publie', 2, 2),
+('Merci, je vais attendre le résultat de l’audit avant d’y aller.', '2026-11-10 14:20:00', 'publie', 1, 3);
+
+-- La réponse du commentaire 3 est une réponse au commentaire 1
+UPDATE commentaire SET parentId = 1 WHERE id = 3;
 
 INSERT INTO commande (dateCommande, montantTotal, pointsUtilises, statut, utilisateurId) VALUES
 ('2026-11-08 14:20:00', 45.00, 0, 'livree', 3),

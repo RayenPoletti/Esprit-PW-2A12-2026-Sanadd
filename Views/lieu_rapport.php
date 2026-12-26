@@ -19,7 +19,7 @@ $manques = $dernier ? $dernier->manquesIndispensables() : [];
   <link href="Views/assets/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="Views/assets/lib/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
   <link href="Views/assets/lib/fontawesome-free/css/all.min.css" rel="stylesheet">
-  <link href="Views/assets/css/main.css" rel="stylesheet">
+  <link href="Views/assets/css/main.css?v=<?= (int) @filemtime(__DIR__ . '/assets/css/main.css') ?>" rel="stylesheet">
 </head>
 
 <body class="sn-rapport-page">

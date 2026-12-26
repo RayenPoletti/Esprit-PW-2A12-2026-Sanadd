@@ -17,11 +17,49 @@ class BoutiqueController extends Controller
         $this->db = Database::getConnexion();
     }
 
+    /** Catalogue : recherche, filtre par état (Don / Reconditionné) et tri, sans recharger (boutique.js) ou par le formulaire. */
     public function index(): void
     {
-        $rows = $this->db->query('SELECT * FROM produit ORDER BY (stock > 0) DESC, id DESC')->fetchAll();
-        $this->view('boutique', ['produits' => array_map([Produit::class, 'fromArray'], $rows), 'csrfToken' => $this->csrf(),
-            'nbPanier' => array_sum($_SESSION['panier'] ?? [])]);
+        $q    = mb_substr(trim((string) ($_GET['q'] ?? '')), 0, 100);
+        $etat = in_array($_GET['etat'] ?? '', Produit::ETATS, true) ? $_GET['etat'] : '';
+        $tri  = array_key_exists($_GET['tri'] ?? '', Produit::TRIS) ? $_GET['tri'] : 'recents';
+
+        $sql = 'SELECT * FROM produit WHERE 1 = 1';
+        $params = [];
+        if ($q !== '') {
+            $sql .= ' AND (nom LIKE :q1 OR description LIKE :q2)';
+            $params['q1'] = $params['q2'] = '%' . $q . '%';
+        }
+        if ($etat !== '') {
+            $sql .= ' AND etat = :etat';
+            $params['etat'] = $etat;
+        }
+        // Liste blanche : la colonne de tri ne vient jamais directement de l'URL
+        $sql .= ' ORDER BY (stock > 0) DESC, ' . [
+            'recents' => 'id DESC', 'prix_asc' => 'prix ASC, id DESC', 'prix_desc' => 'prix DESC, id DESC', 'nom' => 'nom ASC',
+        ][$tri];
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($params);
+        $this->view('boutique', ['produits' => array_map([Produit::class, 'fromArray'], $stmt->fetchAll()), 'csrfToken' => $this->csrf(),
+            'nbPanier' => array_sum($_SESSION['panier'] ?? []), 'q' => $q, 'etat' => $etat, 'tri' => $tri, 'scriptsPage' => ['boutique']]);
+    }
+
+    /** Photo d'un produit (le dossier uploads/ n'est jamais servi directement). */
+    public function photo(): void
+    {
+        $p = $this->produit((int) ($_GET['id'] ?? 0));
+        $nom = $p ? (string) $p->getImage() : '';
+        $chemin = dirname(__DIR__) . '/uploads/produits/' . $nom;
+        if (!preg_match('/^[a-f0-9]{32}\.(jpg|png|webp)$/', $nom) || !is_file($chemin)) {
+            http_response_code(404);
+            return;
+        }
+        session_write_close();
+        header('Content-Type: ' . array_search(pathinfo($nom, PATHINFO_EXTENSION), Produit::FORMATS_PHOTO, true));
+        header('X-Content-Type-Options: nosniff');
+        header('Cache-Control: public, max-age=86400');
+        header('Content-Length: ' . filesize($chemin));
+        readfile($chemin);
     }
 
     private function produit(int $id): ?Produit

@@ -40,7 +40,13 @@ $routes = [
     'communaute-commenter' => ['CommunauteController', 'commenter'],
     'communaute-signaler'  => ['CommunauteController', 'signaler'],
     'communaute-supprimer' => ['CommunauteController', 'supprimer'],
+    'communaute-modifier'  => ['CommunauteController', 'modifier'],
+    'communaute-reagir'    => ['CommunauteController', 'reagir'],
+    'communaute-resoudre'  => ['CommunauteController', 'resoudre'],
+    'communaute-modifier-commentaire' => ['CommunauteController', 'modifierCommentaire'],
+    'media-publication'    => ['CommunauteController', 'media'],
     'boutique'            => ['BoutiqueController', 'index'],
+    'photo-produit'       => ['BoutiqueController', 'photo'],
     'panier'              => ['BoutiqueController', 'panier'],
     'panier-ajouter'      => ['BoutiqueController', 'ajouter'],
     'panier-modifier'     => ['BoutiqueController', 'modifierPanier'],
@@ -144,6 +150,7 @@ $routes = [
     'admin/publication-statut' => ['PublicationController', 'statut'],
     'admin/publication-delete' => ['PublicationController', 'delete'],
     'admin/commentaires'       => ['CommentaireController', 'index'],
+    'admin/commentaire-form'   => ['CommentaireController', 'create'],
     'admin/commentaire-edit'   => ['CommentaireController', 'edit'],
     'admin/commentaire-statut' => ['CommentaireController', 'statut'],
     'admin/commentaire-delete' => ['CommentaireController', 'delete'],
@@ -183,6 +190,10 @@ $acces = [
     'communaute-commenter' => 'connecte',
     'communaute-signaler'  => 'connecte',
     'communaute-supprimer' => 'connecte',
+    'communaute-modifier'  => 'connecte',
+    'communaute-reagir'    => 'connecte',
+    'communaute-resoudre'  => 'connecte',
+    'communaute-modifier-commentaire' => 'connecte',
     'panier'               => 'connecte',
     'panier-ajouter'       => 'connecte',
     'panier-modifier'      => 'connecte',
@@ -211,7 +222,7 @@ if ($espaceAdmin) {
     // L'administration charge Alpine.js (jsDelivr), qui a besoin de 'unsafe-eval' pour ses expressions x-data.
     $csp = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; "
          . "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; "
-         . "img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'";
+         . "img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'";
 } else {
     // Le site n'exécute que des scripts locaux + Leaflet (carte) ; tuiles de carte OpenStreetMap.
     $csp = "default-src 'self'; script-src 'self' https://unpkg.com; "

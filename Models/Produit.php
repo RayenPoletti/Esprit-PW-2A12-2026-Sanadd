@@ -21,6 +21,14 @@ class Produit
     private ?float $prix = null;
     private ?int $stock = null;
     private ?float $poidsKg = null;
+    private ?string $image = '';   // nom du fichier dans uploads/produits/ ('' = pas de photo)
+
+    /** Photo : 5 Mo maximum, formats acceptés (type MIME réel => extension) */
+    public const TAILLE_MAX_PHOTO = 5 * 1024 * 1024;
+    public const FORMATS_PHOTO = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+
+    /** Tris proposés dans la boutique */
+    public const TRIS = ['recents' => 'Plus récents', 'prix_asc' => 'Prix croissant', 'prix_desc' => 'Prix décroissant', 'nom' => 'Nom (A → Z)'];
 
     /** Crée l'objet à partir d'une ligne de la base (tableau associatif). */
     public static function fromArray(array $row): self
@@ -121,5 +129,21 @@ class Produit
     {
         $this->poidsKg = $poidsKg;
         return $this;
+    }
+
+    public function getImage(): ?string
+    {
+        return $this->image;
+    }
+
+    public function setImage(?string $image): self
+    {
+        $this->image = $image;
+        return $this;
+    }
+
+    public function aPhoto(): bool
+    {
+        return (string) $this->image !== '';
     }
 }

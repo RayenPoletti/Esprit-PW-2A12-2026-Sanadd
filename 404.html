@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- Maquette statique (HTML) de la page Views/404.php.
+     La version dynamique (base de données, sessions) est servie par index.php?page=page-inexistante -->
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Page introuvable · Sanad</title>
+  <meta name="description" content="Sanad : la santé accessible, vérifiée par ceux qui la vivent.">
+  <meta name="theme-color" content="#0d9488">
+  <!-- Jeton CSRF lu par les scripts qui envoient des requêtes (passkeys, recherche) -->
+
+  <!-- Thème clair / sombre appliqué avant l'affichage (évite un flash blanc) -->
+  <script src="Views/assets/js/theme.js"></script>
+
+  <link href="Views/assets/img/sanad-icon.svg" rel="icon" type="image/svg+xml">
+
+  <!-- Police -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bibliothèques -->
+  <link href="Views/assets/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="Views/assets/lib/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="Views/assets/lib/fontawesome-free/css/all.min.css" rel="stylesheet">
+
+  <!-- Design Sanad -->
+  <link href="Views/assets/css/main.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- Écran de chargement (retiré par main.js) -->
+<div id="preloader" aria-hidden="true"><div class="sn-loader"><span></span><span></span><span></span></div></div>
+<a class="visually-hidden-focusable sn-skip" href="#contenu">Aller au contenu</a>
+
+<header id="header" class="sn-header">
+  <div class="container">
+    <nav class="sn-nav" aria-label="Navigation principale">
+      <a href="accueil.html" class="sn-logo">
+        <img src="Views/assets/img/sanad-icon.svg" alt="">
+        <span>Sanad</span>
+      </a>
+
+      <ul class="sn-menu" id="navmenu">
+        <li><a href="accueil.html" class="">Accueil</a></li>
+        <li><a href="professionnels.html" class="">Professionnels</a></li>
+        <li><a href="lieux.html" class="">Lieux</a></li>
+        <li><a href="programmes.html" class="">Programmes</a></li>
+        <li><a href="communaute.html" class="">Communauté</a></li>
+        <li><a href="boutique.html" class="">Boutique</a></li>
+                      </ul>
+
+      <div class="sn-actions">
+        <button type="button" class="sn-icon-btn" id="themeToggle" aria-label="Basculer le thème clair / sombre" title="Thème clair / sombre">
+          <i class="bi bi-moon-stars"></i>
+        </button>
+                  <a class="sn-btn sn-btn-ghost d-none d-sm-inline-flex" href="connexion.html">Connexion</a>
+          <a class="sn-btn sn-btn-primary" href="inscription.html">S’inscrire</a>
+                <button type="button" class="sn-icon-btn sn-burger d-xl-none mobile-nav-toggle" aria-label="Ouvrir ou fermer le menu" aria-controls="navmenu" aria-expanded="false">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+  <main class="main" id="contenu">
+    <section class="sn-hero text-center">
+      <div class="container">
+        <p class="sn-texte-degrade fw-bold" style="font-size:clamp(5rem,14vw,9rem);line-height:1">404</p>
+        <h1 class="h2">Cette page n’existe pas</h1>
+        <p class="lead mx-auto">Le lien est peut-être incorrect, ou la page a été déplacée.</p>
+        <div class="d-flex flex-wrap gap-2 justify-content-center mt-4">
+          <a href="accueil.html" class="sn-btn sn-btn-primary"><i class="bi bi-house"></i> Retour à l’accueil</a>
+          <a href="professionnels.html" class="sn-btn sn-btn-light"><i class="bi bi-geo-alt"></i> Trouver un cabinet</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<footer id="footer" class="sn-footer">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-4">
+        <a href="accueil.html" class="sn-logo mb-3"><img src="Views/assets/img/sanad-icon.svg" alt=""><span>Sanad</span></a>
+        <p class="text-body-secondary">La santé accessible, vérifiée par ceux qui la vivent. « Sanad » veut dire « soutien » en arabe.</p>
+        <div class="d-flex gap-2">
+          <span class="sn-pill"><i class="bi bi-universal-access"></i> WCAG AA</span>
+          <span class="sn-pill"><i class="bi bi-shield-check"></i> Données protégées</span>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h4>Sanad</h4>
+        <ul>
+          <li><a href="accueil.html">Accueil</a></li>
+          <li><a href="#">Mon passeport</a></li>
+          <li><a href="#">Devenir ambassadeur</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="professionnels.html">Professionnels</a></li>
+          <li><a href="programmes.html">Programmes</a></li>
+          <li><a href="boutique.html">Boutique solidaire</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h4>Vous êtes professionnel de santé ?</h4>
+        <p class="text-body-secondary">Recevez des patients préparés grâce à leur passeport d’accessibilité et gérez vos rendez-vous en ligne.</p>
+        <a class="sn-btn sn-btn-outline" href="inscription.html">Créer mon espace pro <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="sn-footer-bas">
+      <span>© 2026 Sanad · Esprit School of Engineering · Projet Technologies Web 2A</span>
+      <span>Contact : contact@sanad.tn</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Bouton « haut de page » -->
+<a href="#" id="scroll-top" class="scroll-top" aria-label="Haut de page"><i class="bi bi-arrow-up-short"></i></a>
+
+<!-- Bibliothèques -->
+<script src="Views/assets/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Animations, menu, thème, recherche dynamique -->
+<script src="Views/assets/js/main.js"></script>
+<!-- Contrôle des saisies côté client (doublé par la validation PHP) -->
+<script src="Views/assets/js/validation.js"></script>
+
+</body>
+
+</html>

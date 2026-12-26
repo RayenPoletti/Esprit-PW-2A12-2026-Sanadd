@@ -17,7 +17,7 @@ $val    = fn(string $c): string => e($old[$c] ?? '');
     <p class="mt-1 text-theme-sm text-gray-500 dark:text-gray-400">Module 5 · Karim Bousetta · Les champs marqués * sont obligatoires.</p>
   </div>
 
-  <form action="<?= e($action) ?>" method="post" data-validate novalidate class="border-t border-gray-100 p-5 sm:p-6 dark:border-gray-800">
+  <form action="<?= e($action) ?>" method="post" enctype="multipart/form-data" data-validate novalidate class="border-t border-gray-100 p-5 sm:p-6 dark:border-gray-800">
     <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>" />
     <?php if (isset($erreurs['_form'])): ?><?= bandeauFlash(['type' => 'danger', 'message' => $erreurs['_form']]) ?><?php endif; ?>
 
@@ -51,6 +51,17 @@ $val    = fn(string $c): string => e($old[$c] ?? '');
         <label for="poidsKg" class="<?= $label ?>">Poids (kg)</label>
         <input id="poidsKg" name="poidsKg" type="text" inputmode="decimal" value="<?= $val('poidsKg') ?>" placeholder="18" data-label="Le poids" data-rule="decimal" data-min="0" data-max="500" class="<?= CLASSE_CHAMP ?>"<?= ariaInvalide($erreurs, 'poidsKg') ?> />
         <?= zoneErreur($erreurs, 'poidsKg') ?>
+      </div>
+      <div class="sm:col-span-2">
+        <label for="photo" class="<?= $label ?>">Photo du produit <span class="font-normal text-gray-400">— JPG, PNG ou WEBP, 5 Mo maximum</span></label>
+        <?php if ($estModification && $produit->aPhoto()): ?>
+          <div class="mb-2 flex items-center gap-4">
+            <img src="index.php?page=photo-produit&amp;id=<?= (int) $produit->getId() ?>" alt="Photo actuelle" width="80" height="80" class="rounded-lg" style="width:5rem;height:5rem;object-fit:cover">
+            <label class="flex items-center gap-2 text-theme-sm text-gray-600 dark:text-gray-400"><input type="checkbox" name="retirerPhoto" value="1"> Retirer la photo</label>
+          </div>
+        <?php endif; ?>
+        <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" class="<?= CLASSE_CHAMP ?> py-2" style="height:auto"<?= ariaInvalide($erreurs, 'photo') ?> />
+        <?= zoneErreur($erreurs, 'photo') ?>
       </div>
       <div class="sm:col-span-2">
         <label for="description" class="<?= $label ?>">Description *</label>

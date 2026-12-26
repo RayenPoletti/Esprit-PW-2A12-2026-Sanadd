@@ -503,3 +503,780 @@ mark { background: #fef08a; padding: 0 2px; border-radius: 4px; color: inherit; 
   .sn-rapport { box-shadow: none; padding: 0; margin: 0; max-width: none; }
   @page { margin: 15mm; }
 }
+
+/* ---------------------------------------------------------------- Module 4 : fil de la communauté (Houssem Hafsi) */
+.sanad-community { padding-top: .75rem; }
+
+.sanad-fil {
+  width: calc(100% - 2rem);
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.sanad-publication { padding: clamp(.9rem, 2.2vw, 1.5rem); }
+
+.sanad-publication-options { position: relative; flex: none; }
+.sanad-publication-options summary {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--sn-border);
+  border-radius: 12px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 1.3rem;
+}
+.sanad-publication-options summary::-webkit-details-marker { display: none; }
+.sanad-publication-options summary:hover,
+.sanad-publication-options[open] summary { background: var(--sn-surface-2); }
+
+.sanad-publication-menu {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + .35rem);
+  inset-inline-end: 0;
+  width: max-content;
+  padding: .3rem;
+  border: 1px solid var(--sn-border);
+  border-radius: 12px;
+  background: var(--sn-surface);
+  box-shadow: var(--sn-shadow-lg);
+}
+.sanad-publication-menu .btn { display: block; width: 100%; text-align: start; min-height: 40px; color: var(--sn-text); }
+.sanad-publication-menu .btn:hover { background: var(--sn-surface-2); }
+
+.sanad-composer-bouton {
+  width: fit-content;
+  min-height: 44px;
+  list-style: none;
+}
+
+.sanad-composer-bouton::-webkit-details-marker {
+  display: none;
+}
+
+.sanad-composer-fermer,
+.sanad-composer[open] .sanad-composer-ouvrir {
+  display: none;
+}
+
+.sanad-composer[open] .sanad-composer-fermer {
+  display: inline;
+}
+
+.sanad-composer[open] summary .sanad-icone-fil {
+  transform: rotate(45deg);
+}
+
+.sanad-icone-fil {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.sanad-composer textarea {
+  background: var(--sn-surface-2);
+  border-radius: 16px;
+  resize: vertical;
+}
+
+.sanad-publication-texte {
+  margin-block: .75rem 1rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.sanad-publication-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  padding-block: .75rem;
+  border-block: 1px solid var(--sn-border);
+}
+
+.sanad-reactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.sanad-reaction {
+  --sanad-reaction-couleur: color-mix(in srgb, var(--sn-primary) 68%, var(--sn-ink));
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  padding: .45rem .8rem;
+  border: 1px solid var(--sn-border);
+  border-radius: 999px;
+  color: var(--sn-text);
+  background: var(--sn-surface);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.sanad-reaction-pas_daccord {
+  --sanad-reaction-couleur: color-mix(in srgb, var(--sn-coral) 67%, var(--sn-ink));
+}
+
+.sanad-reaction .sanad-icone-fil {
+  color: var(--sanad-reaction-couleur);
+}
+
+button.sanad-reaction:hover,
+button.sanad-reaction:focus-visible,
+button.sanad-reaction[aria-pressed="true"] {
+  color: var(--sn-ink);
+  border-color: var(--sanad-reaction-couleur);
+  background: color-mix(in srgb, var(--sanad-reaction-couleur) 11%, var(--sn-surface));
+}
+
+button.sanad-reaction-adore[aria-pressed="true"] .sanad-icone-fil {
+  fill: currentColor;
+}
+
+.sanad-composer-bouton:focus-visible,
+button.sanad-reaction:focus-visible,
+.sanad-lien-commentaires:focus-visible {
+  outline: 2px solid var(--sn-primary);
+  outline-offset: 3px;
+}
+
+.sanad-reaction-total {
+  padding-inline: .15em;
+  color: var(--sn-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sanad-commentaires {
+  margin-block: .4rem;
+}
+
+.sanad-lien-commentaires {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .3rem .65rem;
+  border-radius: 12px;
+  color: var(--bs-link-color);
+  font-size: .875rem;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+
+.sanad-lien-commentaires::-webkit-details-marker {
+  display: none;
+}
+
+.sanad-lien-commentaires:hover,
+.sanad-commentaires[open] > summary {
+  background: var(--sn-primary-50);
+}
+
+.sanad-commentaires-total {
+  display: grid;
+  place-items: center;
+  min-width: 1.4rem;
+  padding-inline: .25rem;
+  border-radius: 99px;
+  background: var(--sn-surface-2);
+  color: var(--sn-text);
+  font-size: .75rem;
+}
+
+.sanad-commentaires-chevron {
+  width: .42rem;
+  height: .42rem;
+  margin: -.2rem .1rem 0;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.sanad-commentaires[open] > summary .sanad-commentaires-chevron {
+  margin-top: .2rem;
+  transform: rotate(225deg);
+}
+
+@media (max-width: 575.98px) {
+  .sanad-fil .sanad-card {
+    padding: 16px;
+  }
+}
+
+.sanad-formats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .6rem;
+  margin: 0 0 1rem;
+}
+
+.sanad-format {
+  position: relative;
+}
+
+.sanad-format input {
+  position: absolute;
+  opacity: 0;
+}
+
+.sanad-format span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  min-height: 44px;
+  padding: .45rem .3rem;
+  border: 1px solid var(--sn-border);
+  border-radius: 12px;
+  color: var(--sn-text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sanad-format svg,
+.sanad-enregistreur svg {
+  color: var(--bs-link-color);
+}
+
+.sanad-format input:checked + span {
+  color: var(--sn-ink);
+  background: var(--sn-primary-50);
+  border-color: var(--sn-primary);
+}
+
+.sanad-format input:focus-visible + span {
+  outline: 2px solid var(--sn-primary);
+  outline-offset: 2px;
+}
+
+.sanad-format-photo,
+.sanad-format-vocal,
+.sanad-format-legende {
+  display: none;
+}
+
+#form-publication:has([value="photo"]:checked) .sanad-format-photo,
+#form-publication:has([value="vocal"]:checked) .sanad-format-vocal {
+  display: block;
+}
+
+#form-publication:not(:has([value="texte"]:checked)) .sanad-format-texte {
+  display: none;
+}
+
+#form-publication:not(:has([value="texte"]:checked)) .sanad-format-legende {
+  display: inline;
+}
+
+.sanad-enregistreur {
+  margin-bottom: .8rem;
+}
+
+.sanad-publication-media {
+  margin-block: 1rem;
+}
+
+.sanad-media-photo {
+  display: block;
+  max-width: 100%;
+  max-height: 480px;
+  border-radius: 14px;
+}
+
+.sanad-publication-media .sanad-media-photo,
+.sanad-apercu-media .sanad-media-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+
+.sanad-media-audio {
+  width: 100%;
+  max-width: 420px;
+}
+
+.sanad-discussion,
+.sanad-reponses {
+  display: grid;
+  gap: .75rem;
+  list-style: none;
+  padding: 0;
+  margin-block: .85rem 0;
+}
+
+.sanad-reponses {
+  margin-inline-start: clamp(.7rem, 4vw, 2rem);
+  padding-inline-start: .65rem;
+  border-inline-start: 2px solid var(--sn-border);
+}
+
+.sanad-bulle {
+  display: flex;
+  align-items: flex-start;
+  gap: .65rem;
+  padding: .7rem .9rem;
+  border: 1px solid var(--sn-border);
+  border-radius: 4px 16px 16px 16px;
+  background: var(--sn-surface-2);
+  overflow-wrap: anywhere;
+}
+
+.sanad-reponses .sanad-bulle {
+  background: var(--sn-primary-50);
+}
+
+.sanad-bulle p {
+  margin: .15rem 0 0;
+}
+
+.sanad-discussion li > form,
+.sanad-repondre {
+  display: inline-block;
+  vertical-align: top;
+}
+
+.sanad-repondre[open] {
+  display: block;
+}
+
+.sanad-commentaire-action {
+  display: inline-flex;
+  gap: .25rem;
+  align-items: center;
+  min-height: 36px;
+  padding: .25rem .55rem;
+  color: var(--bs-link-color);
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.sanad-commentaire-action::-webkit-details-marker {
+  display: none;
+}
+
+.sanad-commentaire-action svg {
+  width: 15px;
+  height: 15px;
+}
+
+.sanad-commentaire-formulaire {
+  margin-top: .75rem;
+}
+
+.sanad-commentaire-saisie {
+  display: flex;
+  gap: .35rem;
+  padding: .25rem;
+  border: 1px solid var(--sn-border);
+  border-radius: 24px;
+  background: var(--sn-surface-2);
+}
+
+.sanad-commentaire-saisie .form-control {
+  min-width: 0;
+  background: transparent;
+  border-color: transparent;
+  border-radius: 20px;
+}
+
+#form-publication .sanad-erreur:empty,
+.sanad-commentaire-formulaire .sanad-erreur:empty,
+#etat-vocal:empty {
+  display: none;
+}
+
+.sanad-resolu-badge {
+  display: inline-block;
+  padding: .25rem .65rem;
+  border-radius: 999px;
+  background: var(--sn-primary-50);
+  color: var(--sn-primary-700);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.sanad-solution {
+  margin-block: 1rem;
+  padding: .85rem 1rem;
+  border-inline-start: 4px solid var(--sn-primary);
+  border-radius: 12px;
+  background: var(--sn-primary-50);
+  overflow-wrap: anywhere;
+}
+
+.sanad-solution strong {
+  display: block;
+  margin-bottom: .35rem;
+  color: var(--sn-primary-700);
+}
+
+.sanad-recherche-auteur {
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.sanad-recherche-auteur .form-control {
+  min-height: 44px;
+  background: var(--sn-surface-2);
+}
+
+.sanad-resultats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  margin-block: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.sanad-fil-vide {
+  margin-block: 1rem;
+}
+
+.sanad-publication:focus-within {
+  border-color: color-mix(in srgb, var(--sn-primary) 48%, var(--sn-border));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sanad-recherche-auteur,
+  .sanad-fil .sanad-publication:nth-of-type(-n+4) {
+    animation: sanad-apparition-fil .28s ease-out backwards;
+  }
+
+  .sanad-fil .sanad-publication:nth-of-type(2) { animation-delay: 35ms; }
+  .sanad-fil .sanad-publication:nth-of-type(3) { animation-delay: 70ms; }
+  .sanad-fil .sanad-publication:nth-of-type(4) { animation-delay: 105ms; }
+
+  .sanad-commentaires[open] > :not(summary) {
+    animation: sanad-apparition-fil .2s ease-out backwards;
+  }
+
+  @keyframes sanad-apparition-fil {
+    from { opacity: .6; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+.sanad-metadonnees {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: .65rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.sanad-publication-entete {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .5rem .75rem;
+  margin-top: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.sanad-categorie {
+  border-radius: 999px;
+  padding: .25rem .7rem;
+  background: var(--sn-primary-50);
+  color: var(--sn-primary-700);
+  font-size: .8rem;
+  font-weight: 650;
+}
+
+@media (max-width: 480px) {
+  .sanad-metadonnees {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sanad-filtre-sans-reponse {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+}
+
+.sanad-filtre-sans-reponse .form-check-input {
+  margin-top: 0;
+}
+
+.sanad-apercu-media[hidden] {
+  display: none;
+}
+
+.sanad-avatar.sanad-avatar-commentaire {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  font-size: .95rem;
+}
+
+.sanad-commentaire-contenu {
+  min-width: 0;
+}
+
+.sanad-solution-auteur {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+}
+
+/* Mise en page de la communauté */
+#community {
+  padding-bottom: 1.5rem;
+}
+
+#community .sanad-fil {
+  width: calc(100% - clamp(1rem, 2.5vw, 2.5rem));
+  max-width: 1680px;
+}
+
+.sanad-fil-entete {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: 1rem;
+  padding: clamp(.85rem, 2vw, 1.35rem);
+  border: 1px solid var(--sn-border);
+  border-radius: var(--sn-radius);
+  background: linear-gradient(120deg, var(--sn-primary-50), var(--sn-surface) 72%);
+}
+
+.sanad-fil-entete h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3.8vw, 2.2rem);
+  overflow-wrap: anywhere;
+}
+
+.sanad-fil-entete-connecte .sanad-composer {
+  width: 100%;
+}
+
+.sanad-fil-entete .sanad-composer > form {
+  box-shadow: none;
+}
+
+.sanad-recherche-barre {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: start;
+  gap: .65rem;
+  margin-bottom: 1rem;
+  padding: .8rem;
+}
+
+.sanad-filtres-options summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 44px;
+  list-style: none;
+}
+
+.sanad-filtres-options summary::-webkit-details-marker {
+  display: none;
+}
+
+.sanad-filtres-options[open] summary .sanad-commentaires-chevron {
+  transform: rotate(225deg);
+}
+
+.sanad-filtres-champs {
+  display: grid;
+  gap: .65rem;
+  width: min(18rem, 100%);
+  padding-top: .7rem;
+}
+
+.sanad-filtres-champs .form-select,
+.sanad-recherche-barre > .sanad-btn {
+  min-height: 44px;
+}
+
+@media (max-width: 575.98px) {
+  .sanad-recherche-barre {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sanad-recherche-barre > input[type="search"] {
+    grid-column: 1 / -1;
+  }
+
+  .sanad-filtres-options[open] {
+    grid-column: 1 / -1;
+  }
+
+  .sanad-filtres-options[open] + button {
+    justify-self: start;
+  }
+}
+
+.sanad-fil-publications {
+  min-width: 0;
+}
+
+.sanad-fil-publications .sanad-resultats {
+  margin: 0 0 .7rem;
+  align-items: baseline;
+}
+
+.sanad-auteur-nom {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sanad-fil-publications .sanad-publication {
+  margin-bottom: .9rem;
+}
+
+.sanad-publication-titre {
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  line-height: 1.3;
+}
+
+.sanad-categorie {
+  display: inline-block;
+}
+
+.sanad-publication-pied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1rem;
+  padding-top: .65rem;
+  margin-top: .9rem;
+  border-top: 1px solid var(--sn-border);
+}
+
+.sanad-publication-pied .sanad-publication-actions {
+  border: 0;
+  padding: 0;
+}
+
+.sanad-publication-pied .sanad-commentaires {
+  min-width: 0;
+  margin-block: 0;
+  margin-inline-start: auto;
+}
+
+.sanad-publication-pied .sanad-commentaires[open] {
+  flex: 0 0 100%;
+}
+
+@media (min-width: 760px) {
+  .sanad-fil-entete-connecte h1 {
+    padding-inline-end: 17rem;
+  }
+
+  .sanad-fil-entete-connecte .sanad-composer:not([open]) {
+    margin: 0;
+    height: 0;
+  }
+
+  .sanad-fil-entete-connecte .sanad-composer-bouton {
+    position: absolute;
+    top: clamp(.85rem, 2vw, 1.35rem);
+    inset-inline-end: clamp(.85rem, 2vw, 1.35rem);
+  }
+}
+
+@media (max-width: 759.98px) {
+
+  .sanad-publication-auteur {
+    flex-wrap: wrap;
+  }
+
+  .sanad-publication-pied .sanad-commentaires {
+    margin-inline-start: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- Module 5 : boutique (photos, favoris, messages) */
+.sn-produit[hidden] { display: none !important; }
+.sn-produit-photo { position: relative; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: var(--sn-surface-2); display: grid; place-items: center; font-size: 2.6rem; color: var(--sn-primary); }
+.sn-produit-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; transition: transform .35s ease; }
+.sn-produit-photo .sn-favori { z-index: 1; }
+.sanad-card:hover .sn-produit-photo img { transform: scale(1.04); }
+.sn-favori { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .92); color: var(--sn-coral); font-size: 1.25rem; line-height: 1; box-shadow: var(--sn-shadow); transition: transform .2s; }
+.sn-favori:hover, .sn-favori:focus-visible { transform: scale(1.1); }
+.sn-favori.actif { background: var(--sn-coral); color: #fff; }
+.sn-toast-boutique { position: fixed; left: 50%; bottom: 24px; z-index: 1080; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 10px 18px; border-radius: 999px; background: var(--sn-ink); color: var(--sn-surface); font-weight: 600; box-shadow: var(--sn-shadow-lg); transition: opacity .25s, transform .25s; }
+.sn-toast-boutique.visible { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .sn-produit-photo img, .sn-toast-boutique { transition: none; } }
+
+/* ---------------------------------------------------------------- Module 4 : affichage amélioré du fil */
+.sanad-fil-entete {
+  overflow: hidden;
+  padding: clamp(1.1rem, 3vw, 2rem);
+  background:
+    radial-gradient(circle at 92% 0%, rgba(99, 102, 241, .16), transparent 45%),
+    radial-gradient(circle at 0% 100%, rgba(13, 148, 136, .18), transparent 50%),
+    var(--sn-surface);
+  box-shadow: var(--sn-shadow);
+}
+.sanad-fil-intro { flex: 1 1 auto; min-width: 0; }
+.sanad-fil-surtitre { display: inline-block; margin-bottom: .35rem; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--sn-primary-700); }
+.sanad-fil-accroche { margin: .4rem 0 0; color: var(--sn-muted); max-width: 46ch; }
+.sanad-fil-chiffres { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: 1rem 0 0; padding: 0; list-style: none; font-size: .9rem; color: var(--sn-muted); }
+.sanad-fil-chiffres strong { margin-inline-end: .2rem; font-size: 1.25rem; color: var(--sn-ink); font-variant-numeric: tabular-nums; }
+
+/* Puces de catégories */
+.sanad-puces-categories { display: flex; gap: .5rem; margin: 1rem 0 .25rem; padding-bottom: .35rem; overflow-x: auto; scrollbar-width: thin; }
+.sanad-puce { flex: none; display: inline-flex; align-items: center; gap: .45rem; min-height: 40px; padding: .4rem .9rem; border: 1px solid var(--sn-border); border-radius: 999px; background: var(--sn-surface); color: var(--sn-text); font-size: .875rem; font-weight: 600; transition: background .2s, border-color .2s, color .2s; }
+.sanad-puce span { min-width: 1.5rem; padding: 0 .4rem; border-radius: 999px; background: var(--sn-surface-2); color: var(--sn-muted); font-size: .75rem; text-align: center; }
+.sanad-puce:hover { border-color: var(--sn-primary); color: var(--sn-ink); }
+.sanad-puce.active { border-color: transparent; background: var(--sn-gradient); color: #fff; box-shadow: 0 8px 18px -10px rgba(99, 102, 241, .7); }
+.sanad-puce.active span { background: rgba(255, 255, 255, .25); color: #fff; }
+
+/* Deux colonnes sur grand écran : le fil + une colonne d'aide */
+.sanad-fil-colonnes { display: grid; gap: 1.25rem; align-items: start; }
+@media (min-width: 1200px) {
+  .sanad-fil-colonnes { grid-template-columns: minmax(0, 1fr) 320px; }
+  .sanad-fil-aside { position: sticky; top: 110px; }
+}
+.sanad-fil-aside { display: grid; gap: 1rem; }
+.sanad-aside-bloc { padding: 1.1rem 1.2rem; }
+.sanad-charte { margin: 0; padding-inline-start: 1.1rem; font-size: .9rem; color: var(--sn-text); }
+.sanad-charte li { margin-bottom: .35rem; }
+.sanad-charte li::marker { color: var(--sn-primary); }
+
+/* Carte de publication */
+.sanad-publication { border: 1px solid var(--sn-border); transition: box-shadow .25s, transform .25s; }
+.sanad-publication:hover { box-shadow: var(--sn-shadow-lg); }
+@media (prefers-reduced-motion: no-preference) { .sanad-publication:hover { transform: translateY(-2px); } }
+.sanad-publication-resolue { border-inline-start: 4px solid #16a34a; }
+.sanad-publication-entete { display: block; margin-top: .9rem; }
+.sanad-publication-entete .sanad-categorie { display: inline-flex; align-items: center; gap: .4rem; margin: 0 0 .35rem; }
+.sanad-publication-entete .sanad-categorie::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.sanad-publication-titre { font-size: clamp(1.1rem, 2.2vw, 1.35rem); line-height: 1.3; }
+.sanad-auteur-nom time { cursor: help; }
+
+/* Avatars de couleurs différentes selon le membre */
+.sanad-avatar.sanad-avatar-c0 { background: linear-gradient(135deg, #0d9488, #6366f1); }
+.sanad-avatar.sanad-avatar-c1 { background: linear-gradient(135deg, #f97362, #f59e0b); }
+.sanad-avatar.sanad-avatar-c2 { background: linear-gradient(135deg, #6366f1, #a855f7); }
+.sanad-avatar.sanad-avatar-c3 { background: linear-gradient(135deg, #0ea5e9, #0d9488); }
+.sanad-avatar.sanad-avatar-c4 { background: linear-gradient(135deg, #16a34a, #84cc16); }
+.sanad-avatar.sanad-avatar-c5 { background: linear-gradient(135deg, #db2777, #f97362); }
+
+/* Commentaires : date discrète, actions en boutons légers */
+.sanad-bulle-date { margin-inline-start: .4rem; font-size: .75rem; color: var(--sn-muted); }
+.sanad-commentaire-action, .btn.btn-link.sanad-commentaire-action { min-height: 32px; padding: .2rem .65rem; border-radius: 999px; text-decoration: none; color: var(--sn-muted); }
+.sanad-commentaire-action:hover, .btn.btn-link.sanad-commentaire-action:hover { background: var(--sn-surface-2); color: var(--sn-ink); }
+.btn.btn-link.text-danger.sanad-commentaire-action { color: #dc2626 !important; }
+.btn.btn-link.text-danger.sanad-commentaire-action:hover { background: rgba(220, 38, 38, .08); }
+.sanad-bulle + .sanad-repondre, .sanad-bulle ~ form { display: inline-block; vertical-align: middle; }
+.sanad-repondre[open] { display: block; }
+.sn-panier-photo { flex: none; width: 64px; height: 44px; max-width: 64px; max-height: 44px; border-radius: 10px; object-fit: cover; background: var(--sn-surface-2); display: grid; place-items: center; color: var(--sn-primary); }
