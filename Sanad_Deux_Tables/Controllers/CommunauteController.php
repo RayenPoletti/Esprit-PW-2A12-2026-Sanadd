@@ -324,7 +324,7 @@ class CommunauteController extends Controller
         $publicationId = filter_var($_POST['publicationId'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
         $commentaireId = filter_var($_POST['commentaireId'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
         $auteur = (int) $_SESSION['user_id'];
-        $resolue = $publicationId && $commentaireId && Publication::modifierDiscussion($this->db, $publicationId, function () use ($publicationId, $commentaireId, $auteur) {
+        $resolue = $publicationId && $commentaireId && CommentaireController::modifierDiscussion($this->db, $publicationId, function () use ($publicationId, $commentaireId, $auteur) {
             $requete = $this->db->prepare(
                 "UPDATE publication p
                    JOIN commentaire c ON c.publicationId = p.id
@@ -375,7 +375,7 @@ class CommunauteController extends Controller
             $this->retourAvecErreurs([$champ => $v->erreurs()['commentaire']], [$champ => $v->valeur('commentaire')], $urlDiscussion);
         }
 
-        Publication::modifierDiscussion($this->db, $publicationId, function () use ($v, $id, $auteur) {
+        CommentaireController::modifierDiscussion($this->db, $publicationId, function () use ($v, $id, $auteur) {
             $requete = $this->db->prepare(
                 "UPDATE commentaire c
                   JOIN publication p ON p.id = c.publicationId
@@ -412,7 +412,7 @@ class CommunauteController extends Controller
             $this->retourAvecErreurs([$champ => $v->erreurs()['commentaire']], [$champ => $v->valeur('commentaire')], $urlDiscussion);
         }
 
-        $ajoute = Commentaire::ajouter($this->db, $pubId, (int) $_SESSION['user_id'], $v->valeur('commentaire'), $parentId);
+        $ajoute = CommentaireController::ajouter($this->db, $pubId, (int) $_SESSION['user_id'], $v->valeur('commentaire'), $parentId);
         if (!$ajoute) {
             AuthController::flash('danger', 'Cette discussion est fermée ou indisponible.');
             $this->redirect($retour . '#pub-' . $pubId);

@@ -45,23 +45,6 @@ class Publication
     private ?string $statut = null;
     private ?int $utilisateurId = null;
 
-    /** Sérialise la clôture et l'envoi de commentaires pour une même publication. */
-    public static function modifierDiscussion(PDO $db, int $publicationId, callable $action): bool
-    {
-        $db->beginTransaction();
-        try {
-            $verrou = $db->prepare("SELECT id FROM publication WHERE id = ? AND statut <> 'masque' FOR UPDATE");
-            $verrou->execute([$publicationId]);
-            $modifiee = $verrou->fetchColumn() && $action();
-            $db->commit();
-            return $modifiee;
-        } finally {
-            if ($db->inTransaction()) {
-                $db->rollBack();
-            }
-        }
-    }
-
     /** Crée l'objet à partir d'une ligne de la base (tableau associatif). */
     public static function fromArray(array $row): self
     {

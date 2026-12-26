@@ -698,6 +698,14 @@ button.sanad-reaction:focus-visible,
   border-radius: 14px;
 }
 
+.sanad-publication-media .sanad-media-photo,
+.sanad-apercu-media .sanad-media-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+
 .sanad-media-audio {
   width: 100%;
   max-width: 420px;

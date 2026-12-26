@@ -13,6 +13,39 @@ class CommentaireController extends Controller
         $this->db = Database::getConnexion();
     }
 
+    public static function ajouter(PDO $db, int $pubId, int $auteur, string $contenu, int $parentId = 0): bool
+    {
+        return self::modifierDiscussion($db, $pubId, static function () use ($db, $contenu, $auteur, $parentId, $pubId) {
+            $requete = $db->prepare(
+                "INSERT INTO commentaire (contenu, publicationId, utilisateurId, parentId)
+                 SELECT ?, p.id, ?, c.id
+                   FROM publication p
+                   LEFT JOIN commentaire c ON c.id = ? AND c.publicationId = p.id AND c.parentId IS NULL AND c.statut <> 'masque'
+                   LEFT JOIN commentaire solution ON solution.id = p.solutionCommentaireId AND solution.publicationId = p.id
+                  WHERE p.id = ? AND solution.id IS NULL AND (? = 0 OR c.id IS NOT NULL)"
+            );
+            $requete->execute([$contenu, $auteur, $parentId, $pubId, $parentId]);
+            return $requete->rowCount() > 0;
+        });
+    }
+
+    /** Sérialise la clôture et l'envoi de commentaires pour une même publication. */
+    public static function modifierDiscussion(PDO $db, int $publicationId, callable $action): bool
+    {
+        $db->beginTransaction();
+        try {
+            $verrou = $db->prepare("SELECT id FROM publication WHERE id = ? AND statut <> 'masque' FOR UPDATE");
+            $verrou->execute([$publicationId]);
+            $modifiee = $verrou->fetchColumn() && $action();
+            $db->commit();
+            return $modifiee;
+        } finally {
+            if ($db->inTransaction()) {
+                $db->rollBack();
+            }
+        }
+    }
+
     public function index(): void
     {
         $this->page  = 'commentaires';
@@ -68,7 +101,7 @@ class CommentaireController extends Controller
                 }
 
                 if (!$erreurs) {
-                    if (Commentaire::ajouter($this->db, $publicationId, (int) $_SESSION['user_id'], $v->valeur('contenu'))) {
+                    if (self::ajouter($this->db, $publicationId, (int) $_SESSION['user_id'], $v->valeur('contenu'))) {
                         AuthController::flash('success', 'Commentaire ajouté.');
                         $this->redirect('index.php?page=admin/commentaires');
                     }
