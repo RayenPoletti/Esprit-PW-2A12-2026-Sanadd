@@ -165,6 +165,25 @@ Fonctions ajoutées (v5) :
 - **badges des ambassadeurs** : Premier pas, Ambassadeur confirmé (5 audits), Expert (10), Contre-auditeur, Photographe, Explorateur (3 villes) ;
 - **tri** (date, score, lieu) et **pagination** (10 par page) de la liste des audits dans l’administration.
 
+### Communauté (module 4 · Houssem Hafsi)
+
+- Chaque publication a un **titre** (120 caractères maximum) et une **catégorie** (Accessibilité, Entraide, Rééducation…).
+- Formats : **texte**, **photo** (JPEG, PNG ou WebP) ou **message vocal** (MP3, M4A, WAV, OGG ou WebM, ou enregistré au micro pendant 60 s maximum). Les fichiers font 2 Mo au plus ; leur type réel est vérifié, puis ils sont stockés dans la base (colonne `donnees`).
+- **Réactions** « J’aime » et « Pas d’accord » : une seule par membre et par publication ; un second clic la retire.
+- **Réponses** aux commentaires (colonne `commentaire.parentId`). Supprimer un commentaire supprime ses réponses.
+- **Question résolue** : l’auteur choisit la meilleure réponse ; elle est affichée en premier et la discussion se ferme.
+- **Filtres** : recherche par auteur, catégorie (puces cliquables avec le nombre de publications) et « Sans réponse ».
+- **Affichage** : en-tête avec les chiffres de la communauté, avatars de couleurs différentes, dates relatives (« il y a 3 h »), colonne « Aidez un membre » et charte de la communauté.
+- Un membre peut modifier ou supprimer ses publications et ses commentaires. L’administrateur modère : masquer, modifier, ajouter, supprimer.
+
+### Boutique solidaire (module 5 · Karim Bousetta)
+
+- **Photo** de chaque produit, ajoutée dans l’administration : JPG, PNG ou WEBP, 5 Mo maximum. Le type réel est vérifié et le fichier reçoit un nom aléatoire dans `uploads/produits/`. Les 6 produits de démonstration ont déjà une illustration ; la photo apparaît aussi dans le panier.
+- **Recherche**, filtre **Don / Reconditionné** et **tri** (récents, prix, nom), instantanés dans la page.
+- **Favoris** gardés dans le navigateur, avec le bouton ♡ « Mes favoris ».
+- **Connexion avec l’e-mail ou le numéro de téléphone** (par exemple `+216 22 456 789` ou `22456789`).
+- Panier, commande payée en dinars ou en points, stock vérifié dans une transaction ; l’annulation d’une commande rend le stock et les points.
+
 ### Espace professionnel
 
 Le professionnel (ex. : `leila@exemple.tn`) a sa propre page, avec un menu dédié :

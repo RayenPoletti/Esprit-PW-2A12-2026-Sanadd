@@ -1,0 +1,3 @@
+# Dossier des fichiers envoyés (cartes professionnelles) : JAMAIS accessible directement.
+# Les images sont servies par index.php?page=carte-pro (administrateur ou propriétaire seulement).
+Require all denied

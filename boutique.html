@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<!-- Maquette statique (HTML) de la page Views/boutique.php.
+     La version dynamique (base de données, sessions) est servie par index.php?page=boutique -->
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Boutique solidaire · Sanad</title>
+  <meta name="description" content="Sanad : la santé accessible, vérifiée par ceux qui la vivent.">
+  <meta name="theme-color" content="#0d9488">
+  <!-- Jeton CSRF lu par les scripts qui envoient des requêtes (passkeys, recherche) -->
+  <meta name="csrf-token" content="">
+
+  <!-- Thème clair / sombre appliqué avant l'affichage (évite un flash blanc) -->
+  <script src="Views/assets/js/theme.js"></script>
+
+  <link href="Views/assets/img/sanad-icon.svg" rel="icon" type="image/svg+xml">
+
+  <!-- Police -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bibliothèques -->
+  <link href="Views/assets/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="Views/assets/lib/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="Views/assets/lib/fontawesome-free/css/all.min.css" rel="stylesheet">
+
+  <!-- Design Sanad -->
+  <link href="Views/assets/css/main.css" rel="stylesheet">
+</head>
+
+<body class="starter-page-page">
+
+<!-- Écran de chargement (retiré par main.js) -->
+<div id="preloader" aria-hidden="true"><div class="sn-loader"><span></span><span></span><span></span></div></div>
+<a class="visually-hidden-focusable sn-skip" href="#contenu">Aller au contenu</a>
+
+<header id="header" class="sn-header">
+  <div class="container">
+    <nav class="sn-nav" aria-label="Navigation principale">
+      <a href="accueil.html" class="sn-logo">
+        <img src="Views/assets/img/sanad-icon.svg" alt="">
+        <span>Sanad</span>
+      </a>
+
+      <ul class="sn-menu" id="navmenu">
+        <li><a href="accueil.html" class="">Accueil</a></li>
+        <li><a href="professionnels.html" class="">Professionnels</a></li>
+        <li><a href="lieux.html" class="">Lieux</a></li>
+        <li><a href="programmes.html" class="">Programmes</a></li>
+        <li><a href="communaute.html" class="">Communauté</a></li>
+        <li><a href="boutique.html" class="active">Boutique</a></li>
+                      </ul>
+
+      <div class="sn-actions">
+        <button type="button" class="sn-icon-btn" id="themeToggle" aria-label="Basculer le thème clair / sombre" title="Thème clair / sombre">
+          <i class="bi bi-moon-stars"></i>
+        </button>
+                  <a class="sn-btn sn-btn-ghost d-none d-sm-inline-flex" href="connexion.html">Connexion</a>
+          <a class="sn-btn sn-btn-primary" href="inscription.html">S’inscrire</a>
+                <button type="button" class="sn-icon-btn sn-burger d-xl-none mobile-nav-toggle" aria-label="Ouvrir ou fermer le menu" aria-controls="navmenu" aria-expanded="false">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+  <main class="main">
+    <!-- Page Title -->
+    <div class="page-title">
+      <div class="heading">
+        <div class="container">
+          <div class="row d-flex justify-content-center text-center">
+            <div class="col-lg-8">
+              <h1>Boutique solidaire</h1>
+              <p class="mb-0">Du matériel adapté vérifié, désinfecté et remis en circulation. Payez en dinars ou avec vos points solidaires.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- End Page Title -->
+
+    <section id="shop" class="section">
+    <div class="container section-title" data-aos="fade-up">
+      <h2>Matériel adapté</h2>
+      <p>10 points solidaires = 1 DT. Les dons sont gratuits.</p>
+      <span class="badge rounded-pill sanad-module">Module 5 · Karim Bousetta · Produit ↔ Commande</span>
+    </div>
+      <div class="container">
+                        <form class="sanad-card mb-4" method="get" action="index.php" role="search" id="filtresBoutique">
+          <input type="hidden" name="page" value="boutique">
+          <div class="row g-2 align-items-center">
+            <div class="col-md-5">
+              <label class="visually-hidden" for="rechercheProduit">Rechercher un produit</label>
+              <input type="search" class="form-control" id="rechercheProduit" name="q" value="" maxlength="100" placeholder="Rechercher : fauteuil, loupe…" autocomplete="off">
+            </div>
+            <div class="col-6 col-md-2">
+              <label class="visually-hidden" for="filtreEtat">Catégorie</label>
+              <select class="form-select" id="filtreEtat" name="etat">
+                <option value="">Tout</option>
+                <option value="Reconditionné">Reconditionné</option><option value="Don">Don</option>              </select>
+            </div>
+            <div class="col-6 col-md-3">
+              <label class="visually-hidden" for="triProduits">Trier</label>
+              <select class="form-select" id="triProduits" name="tri">
+                <option value="recents" selected>Plus récents</option><option value="prix_asc">Prix croissant</option><option value="prix_desc">Prix décroissant</option><option value="nom">Nom (A → Z)</option>              </select>
+            </div>
+            <div class="col-md-2 d-flex gap-2">
+              <button type="submit" class="btn sanad-btn flex-grow-1">Filtrer</button>
+              <button type="button" class="btn btn-outline-secondary" id="filtreFavoris" aria-pressed="false" title="Afficher mes favoris" hidden>♡</button>
+            </div>
+          </div>
+        </form>
+        <p class="small fw-semibold" id="compteurProduits" aria-live="polite">7 produit(s)</p>
+        <div class="row gy-4" id="listeProduits">
+                    <p class="text-center text-body-secondary" id="aucunProduit" hidden>Aucun produit ne correspond à votre recherche.</p>
+                      <div class="col-lg-4 col-md-6 sn-produit" data-id="7" data-etat="Reconditionné"
+                 data-recherche="Canne anglaise Paire de cannes réglables en hauteur.">
+              <div class="sanad-card h-100 d-flex flex-column">
+                <div class="sn-produit-photo mb-3">
+                                      <span aria-hidden="true">♻</span>
+                                    <button type="button" class="sn-favori" data-favori="7" aria-pressed="false" aria-label="Ajouter « Canne anglaise » à mes favoris" hidden>♡</button>
+                </div>
+                <span class="badge rounded-pill sanad-chip align-self-start">Reconditionné</span>
+                <h3 class="h5 mt-3">Canne anglaise</h3>
+                <p class="small">Paire de cannes réglables en hauteur.</p>
+                                  <p class="fs-4 fw-bold mb-0">25 DT</p>
+                  <p class="text-muted small">ou 250 points</p>
+                                <p class="small text-body-secondary mb-2">Stock : 3</p>
+                                  <form class="mt-auto" action="#" method="post">
+                    <input type="hidden" name="id" value="7">
+                    <button type="submit" class="btn sanad-btn w-100">Ajouter au panier</button>
+                  </form>
+                              </div>
+            </div>
+                      <div class="col-lg-4 col-md-6 sn-produit" data-id="6" data-etat="Reconditionné"
+                 data-recherche="Coussin anti-escarres Coussin à mémoire de forme, housse lavable neuve.">
+              <div class="sanad-card h-100 d-flex flex-column">
+                <div class="sn-produit-photo mb-3">
+                                      <img src="Views/assets/img/produits/9a6df28eb30bac81395d85d7e0ce89a2.png" alt="Coussin anti-escarres" loading="lazy">
+                                    <button type="button" class="sn-favori" data-favori="6" aria-pressed="false" aria-label="Ajouter « Coussin anti-escarres » à mes favoris" hidden>♡</button>
+                </div>
+                <span class="badge rounded-pill sanad-chip align-self-start">Reconditionné</span>
+                <h3 class="h5 mt-3">Coussin anti-escarres</h3>
+                <p class="small">Coussin à mémoire de forme, housse lavable neuve.</p>
+                                  <p class="fs-4 fw-bold mb-0">45 DT</p>
+                  <p class="text-muted small">ou 450 points</p>
+                                <p class="small text-body-secondary mb-2">Stock : 10</p>
+                                  <form class="mt-auto" action="#" method="post">
+                    <input type="hidden" name="id" value="6">
+                    <button type="submit" class="btn sanad-btn w-100">Ajouter au panier</button>
+                  </form>
+                              </div>
+            </div>
+                      <div class="col-lg-4 col-md-6 sn-produit" data-id="5" data-etat="Don"
+                 data-recherche="Lit médicalisé Lit électrique 3 fonctions avec barrières. Livraison à organiser avec le donateur.">
+              <div class="sanad-card h-100 d-flex flex-column">
+                <div class="sn-produit-photo mb-3">
+                                      <img src="Views/assets/img/produits/42dfc5892ff4addad29201aa27e7959b.png" alt="Lit médicalisé" loading="lazy">
+                                    <button type="button" class="sn-favori" data-favori="5" aria-pressed="false" aria-label="Ajouter « Lit médicalisé » à mes favoris" hidden>♡</button>
+                </div>
+                <span class="badge rounded-pill text-bg-warning align-self-start">Don</span>
+                <h3 class="h5 mt-3">Lit médicalisé</h3>
+                <p class="small">Lit électrique 3 fonctions avec barrières. Livraison à organiser avec le donateur.</p>
+                                  <p class="fs-4 fw-bold mb-0">Gratuit</p>
+                  <p class="text-muted small">Réservé aux membres</p>
+                                <p class="small text-body-secondary mb-2">Stock : 1</p>
+                                  <form class="mt-auto" action="#" method="post">
+                    <input type="hidden" name="id" value="5">
+                    <button type="submit" class="btn sanad-btn w-100">Réserver ce don</button>
+                  </form>
+                              </div>
+            </div>
+                      <div class="col-lg-4 col-md-6 sn-produit" data-id="4" data-etat="Reconditionné"
+                 data-recherche="Loupe électronique Écran 5 pouces, zoom x2 à x22, contrastes réglables. Idéale pour la malvoyance.">
+              <div class="sanad-card h-100 d-flex flex-column">
+                <div class="sn-produit-photo mb-3">
+                                      <img src="Views/assets/img/produits/843807ce2ebb575196d8e77eed167e07.png" alt="Loupe électronique" loading="lazy">
+                                    <button type="button" class="sn-favori" data-favori="4" aria-pressed="false" aria-label="Ajouter « Loupe électronique » à mes favoris" hidden>♡</button>
+                </div>
+                <span class="badge rounded-pill sanad-chip align-self-start">Reconditionné</span>
+                <h3 class="h5 mt-3">Loupe électronique</h3>
+                <p class="small">Écran 5 pouces, zoom x2 à x22, contrastes réglables. Idéale pour la malvoyance.</p>
+                                  <p class="fs-4 fw-bold mb-0">90 DT</p>
+                  <p class="text-muted small">ou 900 points</p>
+                                <p class="small text-body-secondary mb-2">Stock : 5</p>
+                                  <form class="mt-auto" action="#" method="post">
+                    <input type="hidden" name="id" value="4">
+                    <button type="submit" class="btn sanad-btn w-100">Ajouter au panier</button>
+                  </form>
+                              </div>
+            </div>
+                      <div class="col-lg-4 col-md-6 sn-produit" data-id="3" data-etat="Don"
+                 data-recherche="Siège de douche pliant Siège mural rabattable, offert par un membre. Réservé aux membres.">
+              <div class="sanad-card h-100 d-flex flex-column">
+                <div class="sn-produit-photo mb-3">
+                                      <img src="Views/assets/img/produits/56fd2a388d744e21519aac3d459269bc.png" alt="Siège de douche pliant" loading="lazy">
+                                    <button type="button" class="sn-favori" data-favori="3" aria-pressed="false" aria-label="Ajouter « Siège de douche pliant » à mes favoris" hidden>♡</button>
+                </div>
+                <span class="badge rounded-pill text-bg-warning align-self-start">Don</span>
+                <h3 class="h5 mt-3">Siège de douche pliant</h3>
+                <p class="small">Siège mural rabattable, offert par un membre. Réservé aux membres.</p>
+                                  <p class="fs-4 fw-bold mb-0">Gratuit</p>
+                  <p class="text-muted small">Réservé aux membres</p>
+                                <p class="small text-body-secondary mb-2">Stock : 3</p>
+                                  <form class="mt-auto" action="#" method="post">
+                    <input type="hidden" name="id" value="3">
+                    <button type="submit" class="btn sanad-btn w-100">Réserver ce don</button>
+                  </form>
+                              </div>
+            </div>
+                      <div class="col-lg-4 col-md-6 sn-produit" data-id="2" data-etat="Reconditionné"
+                 data-recherche="Déambulateur 4 roues Déambulateur avec siège et panier, hauteur réglable.">
+              <div class="sanad-card h-100 d-flex flex-column">
+                <div class="sn-produit-photo mb-3">
+                                      <img src="Views/assets/img/produits/ee91926f6914c6793fa254dc4b30bf4a.png" alt="Déambulateur 4 roues" loading="lazy">
+                                    <button type="button" class="sn-favori" data-favori="2" aria-pressed="false" aria-label="Ajouter « Déambulateur 4 roues » à mes favoris" hidden>♡</button>
+                </div>
+                <span class="badge rounded-pill sanad-chip align-self-start">Reconditionné</span>
+                <h3 class="h5 mt-3">Déambulateur 4 roues</h3>
+                <p class="small">Déambulateur avec siège et panier, hauteur réglable.</p>
+                                  <p class="fs-4 fw-bold mb-0">120 DT</p>
+                  <p class="text-muted small">ou 1 200 points</p>
+                                <p class="small text-body-secondary mb-2">Stock : 6</p>
+                                  <form class="mt-auto" action="#" method="post">
+                    <input type="hidden" name="id" value="2">
+                    <button type="submit" class="btn sanad-btn w-100">Ajouter au panier</button>
+                  </form>
+                              </div>
+            </div>
+                      <div class="col-lg-4 col-md-6 sn-produit" data-id="1" data-etat="Reconditionné"
+                 data-recherche="Fauteuil roulant pliant Fauteuil manuel révisé, largeur d’assise 45 cm, freins neufs. Retrait à Tunis.">
+              <div class="sanad-card h-100 d-flex flex-column">
+                <div class="sn-produit-photo mb-3">
+                                      <img src="Views/assets/img/produits/18f5e2fed2df6b711fe583439b09c1c0.png" alt="Fauteuil roulant pliant" loading="lazy">
+                                    <button type="button" class="sn-favori" data-favori="1" aria-pressed="false" aria-label="Ajouter « Fauteuil roulant pliant » à mes favoris" hidden>♡</button>
+                </div>
+                <span class="badge rounded-pill sanad-chip align-self-start">Reconditionné</span>
+                <h3 class="h5 mt-3">Fauteuil roulant pliant</h3>
+                <p class="small">Fauteuil manuel révisé, largeur d’assise 45 cm, freins neufs. Retrait à Tunis.</p>
+                                  <p class="fs-4 fw-bold mb-0">350 DT</p>
+                  <p class="text-muted small">ou 3 500 points</p>
+                                <p class="small text-body-secondary mb-2">Stock : 4</p>
+                                  <form class="mt-auto" action="#" method="post">
+                    <input type="hidden" name="id" value="1">
+                    <button type="submit" class="btn sanad-btn w-100">Ajouter au panier</button>
+                  </form>
+                              </div>
+            </div>
+                  </div>
+      </div>
+    </section>
+
+  </main>
+
+<footer id="footer" class="sn-footer">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-4">
+        <a href="accueil.html" class="sn-logo mb-3"><img src="Views/assets/img/sanad-icon.svg" alt=""><span>Sanad</span></a>
+        <p class="text-body-secondary">La santé accessible, vérifiée par ceux qui la vivent. « Sanad » veut dire « soutien » en arabe.</p>
+        <div class="d-flex gap-2">
+          <span class="sn-pill"><i class="bi bi-universal-access"></i> WCAG AA</span>
+          <span class="sn-pill"><i class="bi bi-shield-check"></i> Données protégées</span>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h4>Sanad</h4>
+        <ul>
+          <li><a href="accueil.html">Accueil</a></li>
+          <li><a href="#">Mon passeport</a></li>
+          <li><a href="#">Devenir ambassadeur</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="professionnels.html">Professionnels</a></li>
+          <li><a href="programmes.html">Programmes</a></li>
+          <li><a href="boutique.html">Boutique solidaire</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h4>Vous êtes professionnel de santé ?</h4>
+        <p class="text-body-secondary">Recevez des patients préparés grâce à leur passeport d’accessibilité et gérez vos rendez-vous en ligne.</p>
+        <a class="sn-btn sn-btn-outline" href="inscription.html">Créer mon espace pro <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="sn-footer-bas">
+      <span>© 2026 Sanad · Esprit School of Engineering · Projet Technologies Web 2A</span>
+      <span>Contact : contact@sanad.tn</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Bouton « haut de page » -->
+<a href="#" id="scroll-top" class="scroll-top" aria-label="Haut de page"><i class="bi bi-arrow-up-short"></i></a>
+
+<!-- Bibliothèques -->
+<script src="Views/assets/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Animations, menu, thème, recherche dynamique -->
+<script src="Views/assets/js/main.js"></script>
+<!-- Contrôle des saisies côté client (doublé par la validation PHP) -->
+<script src="Views/assets/js/validation.js"></script>
+<script src="Views/assets/js/boutique.js"></script>
+
+</body>
+
+</html>

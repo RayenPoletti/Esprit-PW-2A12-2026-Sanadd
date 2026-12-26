@@ -6,11 +6,14 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Dépendances et builds
+# Dépendances
 node_modules/
 vendor/
-!frontoffice/assets/vendor/
 
-# Configuration locale (mots de passe)
-commun/config/database.local.php
+# Clés et secrets (connexion Google…) : jamais sur GitHub
+config.local.php
 .env
+
+# Cartes professionnelles envoyées par les utilisateurs (données personnelles)
+uploads/cartes/*
+!uploads/cartes/demo-carte-nizar.png

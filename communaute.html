@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<!-- Maquette statique (HTML) de la page Views/communaute.php.
+     La version dynamique (base de données, sessions) est servie par index.php?page=communaute -->
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Communauté · Sanad</title>
+  <meta name="description" content="Sanad : la santé accessible, vérifiée par ceux qui la vivent.">
+  <meta name="theme-color" content="#0d9488">
+  <!-- Jeton CSRF lu par les scripts qui envoient des requêtes (passkeys, recherche) -->
+  <meta name="csrf-token" content="">
+
+  <!-- Thème clair / sombre appliqué avant l'affichage (évite un flash blanc) -->
+  <script src="Views/assets/js/theme.js"></script>
+
+  <link href="Views/assets/img/sanad-icon.svg" rel="icon" type="image/svg+xml">
+
+  <!-- Police -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bibliothèques -->
+  <link href="Views/assets/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="Views/assets/lib/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="Views/assets/lib/fontawesome-free/css/all.min.css" rel="stylesheet">
+
+  <!-- Design Sanad -->
+  <link href="Views/assets/css/main.css" rel="stylesheet">
+</head>
+
+<body class="starter-page-page">
+
+<header id="header" class="sn-header">
+  <div class="container">
+    <nav class="sn-nav" aria-label="Navigation principale">
+      <a href="accueil.html" class="sn-logo">
+        <img src="Views/assets/img/sanad-icon.svg" alt="">
+        <span>Sanad</span>
+      </a>
+
+      <ul class="sn-menu" id="navmenu">
+        <li><a href="accueil.html" class="">Accueil</a></li>
+        <li><a href="professionnels.html" class="">Professionnels</a></li>
+        <li><a href="lieux.html" class="">Lieux</a></li>
+        <li><a href="programmes.html" class="">Programmes</a></li>
+        <li><a href="communaute.html" class="active">Communauté</a></li>
+        <li><a href="boutique.html" class="">Boutique</a></li>
+                      </ul>
+
+      <div class="sn-actions">
+        <button type="button" class="sn-icon-btn" id="themeToggle" aria-label="Basculer le thème clair / sombre" title="Thème clair / sombre">
+          <i class="bi bi-moon-stars"></i>
+        </button>
+                  <a class="sn-btn sn-btn-ghost d-none d-sm-inline-flex" href="connexion.html">Connexion</a>
+          <a class="sn-btn sn-btn-primary" href="inscription.html">S’inscrire</a>
+                <button type="button" class="sn-icon-btn sn-burger d-xl-none mobile-nav-toggle" aria-label="Ouvrir ou fermer le menu" aria-controls="navmenu" aria-expanded="false">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+  <main class="main">
+    <section id="community" class="section sanad-community" aria-label="Publications">
+      <div class="sanad-fil">
+        <header class="sanad-fil-entete">
+          <div class="sanad-fil-intro">
+            <span class="sanad-fil-surtitre">Entraide · Module 4 · Houssem Hafsi</span>
+            <h1>Communauté Sanad</h1>
+            <p class="sanad-fil-accroche">Posez vos questions, partagez vos expériences et aidez les autres membres.</p>
+            <ul class="sanad-fil-chiffres" aria-label="La communauté en chiffres">
+              <li><strong>3</strong> publications</li>
+              <li><strong>3</strong> membres actifs</li>
+              <li><strong>0</strong> question résolue</li>
+            </ul>
+          </div>
+                      <a class="btn sanad-btn" href="connexion.html">Se connecter</a>
+                  </header>
+        
+        <form class="sanad-card sanad-recherche-auteur sanad-recherche-barre" method="get" action="index.php" role="search" aria-label="Rechercher par auteur et filtrer">
+          <input type="hidden" name="page" value="communaute">
+          <label class="visually-hidden" for="recherche-auteur">Rechercher par auteur</label>
+          <input class="form-control" type="search" id="recherche-auteur" name="auteur" maxlength="100"
+                 value="" placeholder="Rechercher par auteur" autocomplete="off">
+          <details class="sanad-filtres-options">
+            <summary class="btn btn-outline-secondary">
+              Filtres
+                                          <span class="sanad-commentaires-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="sanad-filtres-champs">
+              <div>
+                <label class="form-label fw-semibold" for="filtre-categorie">Catégorie</label>
+                <select id="filtre-categorie" name="categorie" class="form-select">
+                  <option value="">Toutes les catégories</option>
+                                      <option value="accessibilite">Accessibilité</option>
+                                      <option value="sorties">Sorties</option>
+                                      <option value="entraide">Entraide</option>
+                                      <option value="consultations">Consultations et spécialistes</option>
+                                      <option value="examens">Examens et analyses</option>
+                                      <option value="prevention">Prévention et dépistage</option>
+                                      <option value="reeducation">Rééducation et suivi des soins</option>
+                                      <option value="acces_soins">Accès aux soins et démarches</option>
+                                      <option value="soutien">Témoignages et soutien</option>
+                                      <option value="autre">Autre</option>
+                                  </select>
+              </div>
+              <div class="form-check sanad-filtre-sans-reponse">
+                <input id="sans-reponse" type="checkbox" class="form-check-input" name="sans_reponse" value="1">
+                <label for="sans-reponse" class="form-check-label">Sans réponse</label>
+              </div>
+              <button class="btn btn-outline-secondary" type="submit">Appliquer les filtres</button>
+            </div>
+          </details>
+          <button class="btn sanad-btn" type="submit">Rechercher</button>
+        </form>
+        <nav class="sanad-puces-categories" aria-label="Catégories">
+                    <a class="sanad-puce active" href="communaute.html" aria-current="page">Toutes <span>3</span></a>
+                      <a class="sanad-puce" href="communaute.html">Rééducation et suivi des soins <span>1</span></a>
+                      <a class="sanad-puce" href="communaute.html">Témoignages et soutien <span>1</span></a>
+                      <a class="sanad-puce" href="communaute.html">Autre <span>1</span></a>
+                  </nav>
+
+        <div class="sanad-fil-colonnes">
+        <section class="sanad-fil-publications" aria-labelledby="titre-publications">
+          <div class="sanad-resultats">
+            <h2 id="titre-publications" class="h5 mb-0">Dernières publications</h2>
+                      </div>
+                                <article class="sanad-card sanad-publication" id="pub-3">
+              <div class="sanad-publication-auteur d-flex align-items-center gap-3">
+                <div class="sanad-avatar sm sanad-avatar-c0" aria-hidden="true">M</div>
+                <div class="sanad-auteur-nom"><strong>Mourad T.</strong><br><small class="text-muted"><time datetime="2026-11-14T22:05:00" title="14/11/2026 à 22:05">le 14/11/2026</time></small></div>
+                <div class="d-flex flex-wrap justify-content-end align-items-center gap-2 ms-auto">
+                                                        <span class="badge rounded-pill text-bg-warning">En modération</span>
+                                                                      </div>
+              </div>
+              <div class="sanad-publication-entete">
+                <a class="sanad-categorie" href="communaute.html">
+                  Autre                </a>
+                <h3 class="sanad-publication-titre mb-0">Médicaments pas chers</h3>
+              </div>
+                              <p class="sanad-publication-texte">Vends des médicaments pas chers, contactez-moi en privé.</p>
+                                                                                  </article>
+                      <article class="sanad-card sanad-publication" id="pub-2">
+              <div class="sanad-publication-auteur d-flex align-items-center gap-3">
+                <div class="sanad-avatar sm sanad-avatar-c4" aria-hidden="true">S</div>
+                <div class="sanad-auteur-nom"><strong>Salma K.</strong><br><small class="text-muted"><time datetime="2026-11-12T18:40:00" title="12/11/2026 à 18:40">le 12/11/2026</time></small></div>
+                <div class="d-flex flex-wrap justify-content-end align-items-center gap-2 ms-auto">
+                                                                                        </div>
+              </div>
+              <div class="sanad-publication-entete">
+                <a class="sanad-categorie" href="communaute.html">
+                  Témoignages et soutien                </a>
+                <h3 class="sanad-publication-titre mb-0">Merci à la Clinique El Menzah</h3>
+              </div>
+                              <p class="sanad-publication-texte">Merci à l’équipe de la Clinique El Menzah : accueil en langue des signes parfait pour mon fils.</p>
+                                                                                      <div class="sanad-publication-pied">
+                                      <div class="sanad-publication-actions">
+                      <div class="sanad-reactions" role="group" aria-label="Réactions à la publication">
+                                                                                                        <span class="sanad-reaction sanad-reaction-adore">
+                              <svg class="sanad-icone-fil" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6c0 4.2-6 8.4-8.8 11-2.8-2.6-8.8-6.8-8.8-11a4.6 4.6 0 0 1 8.8-2 4.6 4.6 0 0 1 8.8 2Z"/></svg>                              J’aime<span class="sanad-reaction-total">2</span>
+                            </span>
+                                                                                                                                                    </div>
+                    </div>
+                                                        <details id="discussion-2" class="sanad-commentaires">
+                      <summary class="sanad-lien-commentaires">
+                        <svg class="sanad-icone-fil" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a7.5 7.5 0 0 1-7.5 7.5h-2l-5 2v-4.5a7.5 7.5 0 0 1 5-12.5h2a7.5 7.5 0 0 1 7.5 7.5Z"/></svg>                        Commentaires                                                  <span class="sanad-commentaires-total" aria-label="1 commentaire">1</span>
+                                                <span class="sanad-commentaires-chevron" aria-hidden="true"></span>
+                      </summary>
+                                              <ul class="sanad-discussion">
+                                                                                  <li>
+                              <div class="sanad-bulle" id="commentaire-2">
+  <span class="sanad-avatar sanad-avatar-commentaire sanad-avatar-c2" aria-hidden="true">A</span>
+  <div class="sanad-commentaire-contenu">
+    <strong>Amira B.</strong>
+    <time class="sanad-bulle-date" datetime="2026-11-13T08:30:00" title="13/11/2026 à 08:30">le 13/11/2026</time>
+        <p>Très contente de lire ça !</p>
+  </div>
+</div>
+
+                                                                                        </li>
+                                                  </ul>
+                                                                </details>
+                                  </div>
+                          </article>
+                      <article class="sanad-card sanad-publication" id="pub-1">
+              <div class="sanad-publication-auteur d-flex align-items-center gap-3">
+                <div class="sanad-avatar sm sanad-avatar-c3" aria-hidden="true">H</div>
+                <div class="sanad-auteur-nom"><strong>Hédi M.</strong><br><small class="text-muted"><time datetime="2026-11-10T09:15:00" title="10/11/2026 à 09:15">le 10/11/2026</time></small></div>
+                <div class="d-flex flex-wrap justify-content-end align-items-center gap-2 ms-auto">
+                                                                                        </div>
+              </div>
+              <div class="sanad-publication-entete">
+                <a class="sanad-categorie" href="communaute.html">
+                  Rééducation et suivi des soins                </a>
+                <h3 class="sanad-publication-titre mb-0">Kiné accessible à Sousse ?</h3>
+              </div>
+                              <p class="sanad-publication-texte">Quel kinésithérapeute accessible recommandez-vous à Sousse ? Je suis en fauteuil.</p>
+                                                                                      <div class="sanad-publication-pied">
+                                      <div class="sanad-publication-actions">
+                      <div class="sanad-reactions" role="group" aria-label="Réactions à la publication">
+                                                                                                        <span class="sanad-reaction sanad-reaction-adore">
+                              <svg class="sanad-icone-fil" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6c0 4.2-6 8.4-8.8 11-2.8-2.6-8.8-6.8-8.8-11a4.6 4.6 0 0 1 8.8-2 4.6 4.6 0 0 1 8.8 2Z"/></svg>                              J’aime<span class="sanad-reaction-total">1</span>
+                            </span>
+                                                                                                                                                    </div>
+                    </div>
+                                                        <details id="discussion-1" class="sanad-commentaires">
+                      <summary class="sanad-lien-commentaires">
+                        <svg class="sanad-icone-fil" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a7.5 7.5 0 0 1-7.5 7.5h-2l-5 2v-4.5a7.5 7.5 0 0 1 5-12.5h2a7.5 7.5 0 0 1 7.5 7.5Z"/></svg>                        Commentaires                                                  <span class="sanad-commentaires-total" aria-label="2 commentaires">2</span>
+                                                <span class="sanad-commentaires-chevron" aria-hidden="true"></span>
+                      </summary>
+                                              <ul class="sanad-discussion">
+                                                                                  <li>
+                              <div class="sanad-bulle" id="commentaire-1">
+  <span class="sanad-avatar sanad-avatar-commentaire sanad-avatar-c2" aria-hidden="true">A</span>
+  <div class="sanad-commentaire-contenu">
+    <strong>Amira B.</strong>
+    <time class="sanad-bulle-date" datetime="2026-11-10T11:00:00" title="10/11/2026 à 11:00">le 10/11/2026</time>
+        <p>Le Centre Jaziri a une rampe, mais la porte est étroite. Un audit est en cours.</p>
+  </div>
+</div>
+
+                                                                                            <ul class="sanad-reponses" aria-label="Réponses">
+                                                                                                          <li><div class="sanad-bulle" id="commentaire-3">
+  <span class="sanad-avatar sanad-avatar-commentaire sanad-avatar-c3" aria-hidden="true">H</span>
+  <div class="sanad-commentaire-contenu">
+    <strong>Hédi M.</strong>
+    <time class="sanad-bulle-date" datetime="2026-11-10T14:20:00" title="10/11/2026 à 14:20">le 10/11/2026</time>
+        <p>Merci, je vais attendre le résultat de l’audit avant d’y aller.</p>
+  </div>
+</div>
+
+</li>
+                                                                  </ul>
+                                                          </li>
+                                                  </ul>
+                                                                </details>
+                                  </div>
+                          </article>
+                            </section>
+
+        <aside class="sanad-fil-aside" aria-label="À propos de la communauté">
+          <div class="sanad-card sanad-aside-bloc">
+            <h2 class="h6">Aidez un membre</h2>
+            <p class="small text-muted mb-2">Certaines questions attendent encore une première réponse.</p>
+            <a class="btn btn-sm sanad-btn w-100" href="communaute.html">Voir les questions sans réponse</a>
+          </div>
+          <div class="sanad-card sanad-aside-bloc">
+            <h2 class="h6">Charte de la communauté</h2>
+            <ul class="sanad-charte">
+              <li>Restez bienveillant·e et respectueux·se.</li>
+              <li>Partagez votre expérience, pas un diagnostic.</li>
+              <li>En cas d’urgence, appelez le <strong>190</strong> (SAMU).</li>
+              <li>Ne publiez jamais de données médicales personnelles.</li>
+              <li>Signalez un message inapproprié avec le menu ⋯.</li>
+            </ul>
+          </div>
+        </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<!-- Bibliothèques -->
+<script src="Views/assets/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Animations, menu, thème, recherche dynamique -->
+<script src="Views/assets/js/main.js"></script>
+<!-- Contrôle des saisies côté client (doublé par la validation PHP) -->
+<script src="Views/assets/js/validation.js"></script>
+
+</body>
+
+</html>

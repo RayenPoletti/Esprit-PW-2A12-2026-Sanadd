@@ -38,8 +38,17 @@ $nb  = fn(?float $n): string => rtrim(rtrim(number_format((float) $n, 2, ',', ' 
         <?php foreach ($produits as $p): ?>
           <tr class="transition hover:bg-gray-50/50 dark:hover:bg-white/2">
             <td class="<?= $td ?>">
-              <span class="block font-medium text-gray-800 dark:text-white/90"><?= e($p->getNom()) ?></span>
-              <span class="block max-w-xs truncate text-theme-xs"><?= e($p->getDescription()) ?></span>
+              <div class="flex items-center gap-3">
+                <?php if ($p->aPhoto()): ?>
+                  <img src="index.php?page=photo-produit&amp;id=<?= (int) $p->getId() ?>" alt="" width="48" height="48" class="h-12 w-12 rounded-lg" style="flex:none;width:48px;height:48px;object-fit:cover">
+                <?php else: ?>
+                  <span class="flex h-12 w-12 items-center justify-center rounded-lg bg-gray-100 text-lg dark:bg-white/5" style="flex:none" aria-hidden="true">♻</span>
+                <?php endif; ?>
+                <div>
+                  <span class="block font-medium text-gray-800 dark:text-white/90"><?= e($p->getNom()) ?></span>
+                  <span class="block max-w-xs truncate text-theme-xs"><?= e($p->getDescription()) ?></span>
+                </div>
+              </div>
             </td>
             <td class="<?= $td ?>">
               <?php if ($p->estDon()): ?>

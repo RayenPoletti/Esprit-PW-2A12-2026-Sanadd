@@ -50,7 +50,10 @@ $currentPage = 'boutique';
                     <tbody>
                       <?php foreach ($lignes as $l): $p = $l['produit']; ?>
                         <tr>
-                          <td><?= e($p->getNom()) ?><br><small class="text-muted"><?= e($p->getEtat()) ?></small></td>
+                          <td><div class="d-flex align-items-center gap-3">
+                            <?php if ($p->aPhoto()): ?><img class="sn-panier-photo" width="64" height="44" src="index.php?page=photo-produit&amp;id=<?= (int) $p->getId() ?>" alt=""><?php else: ?><span class="sn-panier-photo" aria-hidden="true">♻</span><?php endif; ?>
+                            <div><?= e($p->getNom()) ?><br><small class="text-muted"><?= e($p->getEtat()) ?></small></div>
+                          </div></td>
                           <td><?= $p->estDon() ? 'Gratuit' : e(nombre($p->getPrix())) . ' DT' ?></td>
                           <td>
                             <form class="d-flex gap-1" action="index.php?page=panier-modifier" method="post">
